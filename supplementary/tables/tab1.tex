@@ -1,0 +1,44 @@
+\begin{table*}[t]
+\centering
+\begin{threeparttable}
+\caption{Tier~1 unified kinematic benchmark across Suites~A (640 scenarios; mean $M=18$), Scarce-AT-24 (160, $M=24$), unseen dynamic Suite~B (60, $M=24$), and Suite~C1-Oracle (120, $M=20$, $R_{\mathrm{comm}}=8\,\mathrm{m}$), plus pooled three-seed paired component ablations ($\Delta C = \text{Ablation} - \text{\Srdcf{}}$) and RollingMILP $N_0$-autopsy.}
+\label{tab:tier1}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l rrr rrr rrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Suite A (640)}} & \multicolumn{3}{c}{\textbf{Scarce-AT-24 (160)}} & \multicolumn{3}{c}{\textbf{Suite B (60, Unseen Dyn.)}} & \multicolumn{3}{c}{\textbf{Suite C1-Oracle (120, 8\,m)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+\textbf{Method} & $C$ & TO & Dist (m) & $C$ & TO & Dist (m) & $C$ & TO & Dist (m) & $C$ & TO & Dist (m) \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Centralized Time-Budgeted Rolling-Horizon Comparator (Global State, 0.30\,s CBC MILP)}} \\
+RollingMILP & 17.80 & 1.14 & 273.0 & 23.20 & 1.56 & 377.1 & 20.87 & 0.13 & 348.8 & --- & --- & --- \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Decentralized Unscreened \& Hard-Screened Comparators}} \\
+NativeAuction & 9.71 & 4.24 & 131.8 & 4.36 & 1.06 & 46.4 & 12.68 & 10.55 & 203.7 & 14.34 & 7.77 & 164.0 \\
+PCFARev & 17.68 & 8.56 & 279.5 & 22.76 & 11.89 & 388.2 & 19.53 & 18.77 & 357.4 & 19.08 & 9.98 & 228.4 \\
+ScreenedEuc & 8.15 & 1.26 & 89.4 & 4.27 & 0.51 & 39.6 & 8.88 & 3.10 & 93.8 & 11.03 & 2.00 & 85.9 \\
+ScreenedAStar & 7.52 & 0.21 & 74.6 & 3.98 & 0.09 & 34.6 & 6.70 & 0.27 & 53.9 & 10.58 & 0.53 & 74.9 \\
+ScreenedPatrol & 15.84 & 1.15 & 584.5 & 17.54 & 0.85 & 649.3 & 13.83 & 1.52 & 673.0 & 19.38 & 2.23 & 581.9 \\
+HeteroMRTA (3 seeds) & 14.27 & 16.19 & 362.2 & 15.19 & 16.91 & 390.2 & 11.87 & 25.06 & 375.8 & 19.23 & 19.71 & 337.8 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Decentralized Staged Policies}} \\
+GreedyStaged & 10.35 & 0.71 & 199.6 & 5.60 & 0.31 & 115.5 & 12.82 & 0.45 & 330.8 & 12.97 & 0.18 & 270.4 \\
+IntentionGreedyStaged & 13.75 & 0.73 & 233.3 & 10.91 & 0.42 & 187.3 & 16.25 & 0.20 & 344.3 & 18.29 & 0.08 & 381.1 \\
+\textbf{\Srdcf{} (3 seeds, ours)} & \textbf{16.91} & \textbf{0.88} & \textbf{301.3} & \textbf{20.44} & \textbf{0.99} & \textbf{378.7} & \textbf{17.98} & \textbf{0.12} & \textbf{357.7} & \textbf{19.89} & \textbf{0.09} & \textbf{426.9} \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Three-Seed Paired Component Ablations ($\Delta C = \text{Ablation} - \text{\Srdcf{}}$, * Holm $p<0.05$)}} \\
+w/o Soft Staging & $-3.68^*$ & 0.41 & 175.8 & $-5.23^*$ & 0.57 & 212.1 & $-10.14^*$ & 0.00 & 64.1 & $-6.67^*$ & 0.02 & 100.1 \\
+w/o Risk Gate & $-0.91^*$ & 4.15 & 270.3 & $-1.73^*$ & 2.92 & 334.1 & $-2.47^*$ & 8.42 & 294.1 & $-0.20^*$ & 8.02 & 409.9 \\
+w/o Geodesic Edge & $-0.54^*$ & 1.18 & 412.6 & $-1.12^*$ & 1.37 & 533.2 & $-1.04^*$ & 0.26 & 482.4 & $-0.09$ & 0.09 & 525.4 \\
+w/o Soft Revision & $-0.63^*$ & 0.80 & 314.5 & $-1.41^*$ & 0.93 & 374.9 & $-1.74^*$ & 0.12 & 346.7 & $-0.76$ & 0.17 & 411.9 \\
+w/o Intention Chan. & $-0.44^*$ & 0.92 & 343.8 & $-0.95^*$ & 1.00 & 451.0 & $-1.77^*$ & 0.30 & 393.0 & $-0.19$ & 0.18 & 431.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \emph{Rate accounting on Suite~A:} \Srdcf{} attains 95.1\% macro per-scenario mean rate (93.9\% micro pooled $C/M = 16.91/18$); \texttt{ScreenedAStar} attains 47.4\% macro rate (41.8\% micro $C/M = 7.52/18$). All other suites have fixed $M$ per mission so macro and micro rates coincide.
+\item \emph{RollingMILP vs.\ \Srdcf{} gap decomposition:} Scarce-AT-24 $\Delta C=-2.76$ ($97.8\%$ from $\Delta N_0$, \Srdcf{} $N_f=0.10$); Suite~B $\Delta C=-2.88$ ($92.1\%$ from $\Delta N_0$, \Srdcf{} $N_f=0.46$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

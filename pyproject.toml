@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sr-dcf-ras"
+version = "1.0.0"
+description = "SR-DCF: Spatiotemporal Staging for Decentralized, Risk-Gated, and Workflow-Safe Multi-Robot Coalition Formation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.0",
+  "matplotlib>=3.8",
+  "sympy==1.14.0",
+  "PuLP>=2.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

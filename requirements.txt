@@ -1,0 +1,12 @@
+numpy>=1.26,<3.0
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+Pillow>=10.0
+sympy==1.14.0
+PuLP>=2.8
+pytest>=7.4
+# Optional: for MAPPO training and 60 Hz rigid-body physics transfer
+# torch>=2.2
+# pybullet==3.2.7
+# python-pptx>=0.6.23

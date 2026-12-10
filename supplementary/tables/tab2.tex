@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\begin{threeparttable}
+\caption{Tier~2 decentralized wireless evaluation ($R_{\mathrm{comm}}=8\,\mathrm{m}$, $M=20$, 120 runs = 40 scenarios $\times$ 3 checkpoints per cell): independent link loss, 1:1 matched-retry causal reordering, 30\% shared-channel MAC collisions, and 50\% per-wall NLOS attenuation at $p=40\%$ base loss. Zombie = site$\cdot$s/mission; DB/SB = total double-bookings / task split-brains per cell.}
+\label{tab:tier2}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l rrr rrr rrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Indep.\ Loss $p=40\%$}} & \multicolumn{3}{c}{\textbf{Matched-Retry $p=40\%$}} & \multicolumn{3}{c}{\textbf{MAC Coll.\ 30\% ($p=40\%$)}} & \multicolumn{3}{c}{\textbf{Wall-NLOS 50\% ($p=40\%$)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+\textbf{Protocol (on \Srdcf{})} & $C$ & Zombie & DB / SB & $C$ & Zombie & DB / SB & $C$ & Zombie & DB / SB & $C$ & Zombie & DB / SB \\
+\midrule
+Oracle (ideal) & 19.87 & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+Pure P2P & 18.23 & --- & 0 / \textbf{29} & --- & --- & --- & 14.70 & --- & 0 / \textbf{56} & 18.13 & --- & 0 / \textbf{38} \\
+Eager-base / Eager-CAS & 8.51 & 207.4 & 0 / 0 & 9.44 & 224.8 & 0 / 0 & 3.87 & 251.7 & 0 / 0 & 9.43 & 222.9 & 0 / 0 \\
+\textbf{\QfCas{} (ours)} & \textbf{17.45} & \textbf{11.4} & \textbf{0 / 0} & \textbf{17.45} & \textbf{11.4} & \textbf{0 / 0} & \textbf{12.33} & \textbf{12.0} & \textbf{0 / 0} & \textbf{16.60} & \textbf{10.6} & \textbf{0 / 0} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \emph{Causal reordering at $p=40\%$ (identical 2-try budget):} \QfCas{} $-$ Eager-CAS $\Delta C = +8.01$ (95\% CI $[7.39, 8.58]$, Holm $p=1.54\times 10^{-4}$); zombie lockout $-94.9\%$ ($224.8 \to 11.4\,\mathrm{site{\cdot}s/mission}$).
+\item \emph{Cross-cell safety audit:} Across all 6 Wall-NLOS cells (720 \QfCas{} runs, 290{,}269 total wall-induced drops) and 6 MAC cells (720 runs), \QfCas{} = \textbf{0/0} DB/SB vs.\ Pure P2P = \textbf{145} NLOS + \textbf{187} MAC splits.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

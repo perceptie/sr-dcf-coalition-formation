@@ -1,0 +1,5 @@
+- Two-phase soft staging resolves starvation and thrashing in obstructed arenas.
+- Quorum-first 16-B fenced CAS ensures zero splits across 70,690 coupled proposals.
+- Decoupled risk gating beats closed-loop policies on 7/7 actuator-fault regimes.
+- Staging shields precedence DAGs on unseen depth-4/5 chains and diamonds zero-shot.
+- Unified 3-seed SR-DCF transfers zero-shot to 60 Hz PyBullet rigid-body physics.

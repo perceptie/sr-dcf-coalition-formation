@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "assertions_failed": 0,
+  "assertions_passed": 160565,
+  "per_guarantee": {
+    "P1": 20008,
+    "T2": 116397,
+    "T3": 220,
+    "P4": 2360,
+    "P5": 19228,
+    "P6": 2352
+  },
+  "unit": "One evaluated check predicate, including algebraic zero checks.",
+  "finite_domains": {
+    "P1 frozen states": 3888,
+    "P1 comb configurations": 54,
+    "T2 ordered DAG and prospective failure assignments": 33866,
+    "T2 chain or join potential attempt histories": 1364,
+    "T2 strict workflow policy executions": 72,
+    "independent diamond potential-success masks": 16,
+    "independent chain potential-success masks": 50,
+    "independent join potential-success masks": 60,
+    "T3 P2P packet masks": 1403,
+    "T3 conditional grant packet masks": 1190,
+    "T3 clock-offset pairs": 35,
+    "T3 normalized state instants": 3550,
+    "guarded local binding configurations": 72,
+    "P4 margin configurations evaluated": 1328,
+    "P5 binary settlement histories with initial state and gains": 3060,
+    "P5 genuine right-censored teams": 144,
+    "dimensionless right-censored teams": 300,
+    "RAS gain, target, initialization and binary histories": 1536,
+    "P6 ACK, ACQUIRE and OK outcomes": 2304
+  },
+  "utc": "2026-12-10T15:30:19.374555+00:00",
+  "python": "3.12.14",
+  "sympy": "1.14.0",
+  "artifact_sha256": {
+    "verify_theorems_ras.py": "96800dcc349b343ebde86f90f2ea2425b4209922885bea7e39aabe167cc12431",
+    "formal_theorems_ras.md": "648d3711f91414216b9364ac837679ed43cff0ed926e8f38f74a724c7a5dea88"
+  },
+  "scope": "Exact symbolic laws, real-linear fence infeasibility, finite model checks, and dossier integrity. No empirical mission or weight verification."
+}
