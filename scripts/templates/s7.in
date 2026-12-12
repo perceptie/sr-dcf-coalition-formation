@@ -1,0 +1,13 @@
+\begin{table}[!ht]
+\centering
+\caption{Observed behaviour across both assembly windows and eight static margins. Risk and envelope violations use all contracts as the denominator.}
+\label{tab:s7_sweep}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lr rrrrr@{}}
+\toprule
+$W$ & $\delta$ & $C$ & TO & Timeout Risk (\%) & Envelope violations\ (\%) & Dist (m) \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\end{table}

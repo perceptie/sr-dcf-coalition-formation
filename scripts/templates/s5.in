@@ -1,0 +1,13 @@
+\begin{table}[!ht]
+\centering
+\caption{Kinematic risk over all contracts for the tight update. Each column heading gives the score scale and target. The last two columns show completion differences and Holm-adjusted probabilities for the two training families.}
+\label{tab:s5_tier3}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l rrrr rr@{}}
+\toprule
+\textbf{Regime} & \textbf{Add 5\%} & \textbf{Add 10\%} & \textbf{Mult 5\%} & \textbf{Mult 10\%} & \textbf{\Srdcf{} Sep.\ $\Delta C$ ($p$)} & \textbf{FaultAware Sep.\ $\Delta C$ ($p$)} \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,67 @@
+\RequirePackage{fix-cm}
+\documentclass[final,3p,onecolumn,number,sort&compress]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do\_\do.}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\pdfstringdefDisableCommands{\def\corref#1{}}
+\hypersetup{pdfauthor={Zixi Wang and Weimin Wu},pdftitle={Supplementary material for When should a robot team commit? Staging before binding in multi-robot coalition formation}}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{7pt}
+\setlength{\floatsep}{6pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\journal{Robotics and Autonomous Systems (Supplementary Material)}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Srdcf}{SR-DCF}
+\newcommand{\QfCas}{QF-CAS}
+\newcommand{\TeamCens}{Decoupled-TeamCens}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fspace}{\mathcal{F}}
+\newcommand{\Rset}{\mathcal{R}}
+\newcommand{\Uset}{\mathcal{U}}
+\newcommand{\Cset}{\mathcal{C}}
+\newcommand{\Bset}{\mathcal{B}}
+\newcommand{\Ffam}{\mathcal{F}^{\mathrm{adm}}}
+\newcommand{\Ggraph}{\mathcal{G}}
+\newcommand{\Mmask}{\mathcal{M}}
+\newcommand{\vecb}[1]{\bm{#1}}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary material for When should a robot team commit? Staging before binding in multi-robot coalition formation}
+\author[zju]{Zixi Wang}
+\author[zju]{Weimin Wu\corref{cor1}}
+\cortext[cor1]{Corresponding author (wmwu@iipc.zju.edu.cn).}
+\address[zju]{State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, Zhejiang University, Hangzhou 310027, China}
+
+\begin{abstract}
+We give the six proofs, specify the observations and optimization procedure, and report per-checkpoint outcomes and paired comparisons. A contract-level audit follows the eight teams whose predicted assembly time exceeded the window when their coordinator bound.
+\end{abstract}
+\end{frontmatter}
+\input{proofs}
+\input{appendix}
+\end{document}

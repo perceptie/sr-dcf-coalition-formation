@@ -1,0 +1,40 @@
+\begin{table}[!ht]
+\centering
+\caption{Validation history and export agreement. The first and last rates use updates 0 and 180. The selected update maximizes validation completion. The last column gives maximum absolute logit errors at selection and at the end.}
+\label{tab:s2_models}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l rrrrrrrr@{}}
+\toprule
+\textbf{Family} & \textbf{Seed} & \textbf{Initial} & \textbf{Final} & \textbf{Final Ret.} & \textbf{Best Upd.} & \textbf{Best Rate} & \textbf{Time (h)} & \textbf{Logit error (best / final)} \\
+\midrule
+\texttt{sr\_dcf} & 730101 & 0.846 & 0.907 & 564.14 & 75 & 0.934 & 0.369 & 7.08e-07 / 1.43e-06 \\
+\texttt{sr\_dcf} & 730202 & 0.682 & 0.868 & 542.02 & 105 & 0.926 & 0.418 & 5.96e-07 / 7.75e-07 \\
+\texttt{sr\_dcf} & 730303 & 0.809 & 0.897 & 554.85 & 120 & 0.920 & 0.352 & 9.54e-07 / 9.54e-07 \\
+\texttt{hetero\_mrta} & 730101 & 0.603 & 0.727 & 349.78 & 165 & 0.736 & 0.332 & 1.31e-06 / 2.53e-06 \\
+\texttt{hetero\_mrta} & 730202 & 0.667 & 0.713 & 333.13 & 180 & 0.713 & 0.386 & 1.24e-06 / 1.24e-06 \\
+\texttt{hetero\_mrta} & 730303 & 0.606 & 0.713 & 332.14 & 15 & 0.730 & 0.357 & 2.53e-07 / 8.34e-07 \\
+\texttt{no\_staging} & 730101 & 0.630 & 0.647 & 406.64 & 45 & 0.677 & 0.413 & 3.58e-07 / 1.43e-06 \\
+\texttt{no\_staging} & 730202 & 0.596 & 0.671 & 419.73 & 90 & 0.693 & 0.457 & 4.77e-07 / 7.15e-07 \\
+\texttt{no\_staging} & 730303 & 0.640 & 0.693 & 440.87 & 15 & 0.697 & 0.430 & 3.58e-07 / 7.15e-07 \\
+\texttt{no\_gate} & 730101 & 0.710 & 0.749 & 468.98 & 105 & 0.853 & 0.362 & 7.15e-07 / 9.54e-07 \\
+\texttt{no\_gate} & 730202 & 0.500 & 0.852 & 506.37 & 150 & 0.868 & 0.378 & 5.96e-07 / 6.26e-07 \\
+\texttt{no\_gate} & 730303 & 0.659 & 0.835 & 502.09 & 120 & 0.851 & 0.392 & 7.15e-07 / 9.54e-07 \\
+\texttt{no\_edge} & 730101 & 0.811 & 0.889 & 533.83 & 165 & 0.903 & 0.431 & 2.26e-06 / 9.54e-07 \\
+\texttt{no\_edge} & 730202 & 0.637 & 0.876 & 521.86 & 165 & 0.892 & 0.471 & 8.05e-07 / 1.67e-06 \\
+\texttt{no\_edge} & 730303 & 0.792 & 0.882 & 522.52 & 150 & 0.899 & 0.538 & 5.96e-07 / 9.54e-07 \\
+\texttt{no\_intention} & 730101 & 0.804 & 0.880 & 540.87 & 120 & 0.898 & 0.554 & 9.54e-07 / 1.91e-06 \\
+\texttt{no\_intention} & 730202 & 0.714 & 0.885 & 538.68 & 180 & 0.885 & 0.496 & 1.01e-06 / 1.01e-06 \\
+\texttt{no\_intention} & 730303 & 0.766 & 0.935 & 574.96 & 180 & 0.935 & 0.555 & 1.19e-06 / 1.19e-06 \\
+\texttt{no\_revision} & 730101 & 0.707 & 0.892 & 547.87 & 150 & 0.922 & 0.176 & 9.54e-07 / 9.54e-07 \\
+\texttt{no\_revision} & 730202 & 0.536 & 0.848 & 513.94 & 165 & 0.889 & 0.188 & 1.55e-06 / 1.19e-06 \\
+\texttt{no\_revision} & 730303 & 0.678 & 0.787 & 488.99 & 90 & 0.884 & 0.194 & 7.15e-07 / 9.54e-07 \\
+\texttt{no\_dag\_feat} & 730101 & 0.836 & 0.897 & 556.25 & 165 & 0.941 & 0.358 & 9.54e-07 / 9.54e-07 \\
+\texttt{no\_dag\_feat} & 730202 & 0.688 & 0.836 & 522.13 & 120 & 0.937 & 0.468 & 9.54e-07 / 9.54e-07 \\
+\texttt{no\_dag\_feat} & 730303 & 0.794 & 0.861 & 532.57 & 15 & 0.926 & 0.449 & 2.98e-07 / 9.54e-07 \\
+\texttt{fault\_aware} & 730101 & 0.862 & 0.895 & 560.27 & 150 & 0.933 & 0.462 & 9.54e-07 / 4.92e-07 \\
+\texttt{fault\_aware} & 730202 & 0.687 & 0.811 & 506.97 & 165 & 0.907 & 0.369 & 7.15e-07 / 9.54e-07 \\
+\texttt{fault\_aware} & 730303 & 0.804 & 0.913 & 567.75 & 150 & 0.928 & 0.340 & 4.77e-07 / 9.54e-07 \\
+\bottomrule
+\end{tabular}
+\end{table}

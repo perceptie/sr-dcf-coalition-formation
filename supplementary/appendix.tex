@@ -1,0 +1,81 @@
+\clearpage
+\section{Reproducing the actor and the measurements}
+\label{sec:supp_arch}
+
+\subsection{Implementation details}
+The repository at \url{https://github.com/perceptie/sr-dcf-coalition-formation} contains the trained policies, simulation code, scenario data and analysis scripts. The Python verifier in \texttt{theory/verify\_theorems\_ras.py} evaluates identities and finite witnesses. The six groups contain 20,008, 116,397, 220, 2,360, 19,228 and 2,352 checks, respectively (SymPy 1.14.0). The proofs above establish the statements outside those finite tests.
+
+Each actor uses four active skills and a padded slot. We use zero-based, half-open slices in Table~S1. The two bounded topology features are zero on flat jobs. A terminal task is removed. A remembered job can remain visible while unavailable. The policy distinguishes those states when selecting a new target.
+
+\input{tables/s1}
+\paragraph{Learning signal}
+In a completed job the simulator subtracts 0.25 times mean waiting time from each member's first arrival to the last arrival and 0.50 times excess skill per unit demand from the job reward. A timeout costs 6 and motion costs 0.03 per metre. The training action adjustment charges 0.08 for switching between tasks while the previous choice remains open and feasible. A scarce specialist can incur a further 0.25 for dropping such a choice within $1.5W$. Holding when a candidate exists under unrestricted view costs 0.06. For each intended site with a covering subset of free robots, the potential adds $1/(1+B/W)$ with $B$ the bottleneck of the first feasible prefix ordered by arrival time. Training adds $0.985\Phi_{t+1}-\Phi_t$ with terminal potential zero. The separate group weight is zero.
+
+We scale the return signal by $1/30$. Adam uses learning rates $1.5\times10^{-4}$ and $6\times10^{-4}$ for actor and critic. The discount is 0.985, the advantage trace parameter 0.95, the probability-ratio clip 0.2 and the gradient norm limit 0.5. Two epochs use batches of 512, target KL divergence 0.025 and entropy coefficient 0.005. Evaluation starts at update zero and repeats every 15 updates. Each of 27 models receives 4,320 training episodes. The export checks cover 972 validation replays. The maximum recorded logit discrepancy is below $2.54\times10^{-6}$.
+
+\paragraph{Comparing the two windows}
+For each layout and mission seed in 6a, the four combinations of policy and window share a scenario hash. We average the three training seeds within each combination, then difference the two staging gains. We draw ten scenarios with replacement from each layout in 10,000 replicates, keeping all four cells together. The 2.5th and 97.5th percentiles give the interval. The separate gains from shortening the window for the staging contrast are 4.30, 3.90 and 3.95 tasks by training seed. The script \texttt{windows.py} reports the resampling seed and writes all twenty paired differences.
+
+\clearpage
+\input{tables/s2}
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/supp/generalization.pdf}
+\caption{Validation and unseen maps. Thin curves and hollow symbols identify individual training seeds. Thick curves and filled symbols show their means. Each test marker averages 160 Suite A missions. The lower two layouts in (b) are held out from training and selection.}
+\end{figure}
+
+\clearpage
+\section{Extended comparisons}
+The public records use tier numbers throughout. The same actor can feed an ideal award, a peer exchange or a site-mediated exchange. A table row labelled by the actor alone therefore has meaning only within its experiment. Intervals in the following tables are paired 95\% cluster bootstrap intervals. The adjusted tests use the original comparison families even where a table shows a subset.
+
+\input{tables/s3}
+\subsection{Arrival tests and delivery}
+The Suite A reference reserves 0.5\,s. Other ideal kinematic reference suites use $\min(1.5,\max(0.5,W/8))$ seconds with $W$ expressed in seconds, subject to the controller overrides in the risk comparisons. The matched radio experiment uses a 0.5\,s margin. In the coupled tests the controller supplies the entire allowance.
+
+The radio event spacing is 200\,ms. The coordinator tests quorum at 400\,ms. The decision limit is 1.4\,s and temporary preparation expires after 2.6\,s. The coordinator checks that the final peer delivery opportunity precedes both ballot expiry and its binding fence. The latter rounds the local start plus the decision budget, $W$, service duration and 0.5\,s allowance up to a quarter second. The site adds twice the clock bound. Busy sites and ineligible peers remain silent.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/supp/handshakes.pdf}
+\caption{Isolated peer handshakes. The top row compares the full-delivery probability of Theorem~3 with observed frequencies. The lower row shows observed minus predicted values in percentage points with simultaneous tolerance lines. Symbols are offset horizontally in the lower row. Each of the 72 conditions contributes 3,333 or 3,334 trials.}
+\end{figure}
+\clearpage
+\input{tables/s4}
+\input{tables/s5}
+\subsection{Constructing a team}
+In Suite A the immediate auction skips the assembly test. Screened auctions compare the travel estimate rounded up to whole seconds with the full window. They and the immediate auction greedily cover deficits, breaking ties by Euclidean distance and identifier. For SR-DCF, team selection first minimizes team size, then the latest predicted arrival and then excess skill. Radio proposals require the coordinator to belong to the team. Radio selection and ideal pools of up to 16 robots break remaining ties lexicographically by sorted identifiers. For larger ideal pools the dynamic program stores identifier tuples in arrival order, breaking equal arrival times by identifier. These rules can select different teams tied on the first three criteria.
+
+\subsection{Speed and precedence}
+C2 denotes independent speed halving with the indicated percentage probability per robot and tick. NS-1 activates 40\% halving at 50\,s. NS-2 halves the speed of two robots at 30\,s for the rest of the mission. Strict-30 and NS-2-Strict allow one attempt. For the two separation columns we compare admission alone with feedback to both actor and gate using the same additive setting and the same checkpoint family.
+
+\clearpage
+\input{tables/s6}
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/supp/ablation.pdf}
+\caption{Full SR-DCF minus its separately trained variant without the two explicit precedence features. Hollow points denote three checkpoint-specific estimates. Filled markers and intervals use all three checkpoints and 20 test seed clusters. Negative effects favour removing the features.}
+\end{figure}
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/supp/scale.pdf}
+\caption{Scale and decision time. Panels (a,b) show mean completion rates and cluster intervals for ten seed clusters per size. Methods are displaced horizontally for legibility. The retry series uses 12, 24, 50, 100 and 200 tasks. Strict scarcity uses twice as many tasks as robots. In (c) lines connect medians and vertical segments extend to the 95th percentile over 200 alternating timing pairs per size with 12, 24, 48 and 96 tasks. Labels report the median and 95th percentile at 64 robots. We time SR-DCF per robot and the solver per fleet.}
+\end{figure}
+
+\clearpage
+\input{tables/s7}
+\subsection{Contact and censoring}
+A contract violates the tested envelope if any measured arrival time exceeds $\eta_i/(1-\delta/W)$ or if that bound is already exceeded by the observed duration for a missing member. A contract can miss this tighter test and still meet $W$. For the association analysis we require all first arrivals, a maximum nominal arrival estimate of at least 0.5\,s and a positive last-arrival time $T$. Slowdown is $1-\max_i\eta_i/T$. Negative values are retained. The 11,342 observations come from 20 scenario clusters across windows, margins and checkpoints. The rank correlation interval resamples clusters, preserving all rows from each selected scenario.
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/supp/sweep.pdf}
+\caption{Static margins and realized travel. (a) Violations of the calculated motion envelope. (b) Fraction of contracts timing out. (c) Counts on a logarithmic colour scale over the full observed range of clearance and slowdown. No observations are clipped to a positive slowdown.}
+\end{figure}
+\clearpage
+\input{tables/s8}
+\clearpage
+\input{tables/binding}
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/supp/mixed.pdf}
+\caption{Full system minus each comparator in completed tasks per mission. The two panels share the same scale. Panel (a) uses twenty flat tasks and panel (b) eighteen tasks with a single attempt and 20\% base loss. Dashes indicate untested combinations.}
+\end{figure}
+\subsection{An audit of the instant of binding}
+Each proposal carries a team selected from recent beacons. A peer checks its estimate on preparation and the coordinator checks its own estimate after receiving the votes. None of these operations freezes the motion of all robots or the shared residual queue. We therefore matched the first binding in each contract to the corresponding proposal and risk event. We used the stored maximum over team predictions at binding, before rounding, to identify the eight rows of Table~S9.
+
+In 120 executions of the full system in 7c, all 1,375 first bindings were by the coordinator. Of the 62 timeouts, 60 were followed by another award of the same task. In four cases the timer expired after an interruption in presence. Each member already had a first arrival. The controller still included its fallback score. Proposition~5 does not interpret that fallback as a censored first arrival in these cases.
+
+The 1,375 records include eight horizon truncations. Removing them changes the timeout rate from $62/1375$ to $62/1367$. Treating them all as failures gives $70/1375$. The equality in the number of truncations and the number of predictions above the window is incidental. No contract in Table~S9 was truncated. The accompanying extraction script reconciles all outcomes with the mission table and records the subsequent award, when present.

@@ -1,0 +1,14 @@
+\begin{table*}[!t]
+\centering
+\caption{Two robots slow to half speed at 30\,s. The source of speed samples changes while the additive controller and 10\% target stay fixed. Delay is measured among detections. Counts pool 30 scenarios and three checkpoints (NS-2-Strict).}\label{tab:speed}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Source of displacement & Detected & Before binding & False alarms & Median delay (s) & $C$ & TO \\
+\midrule
+Staging only & 175/180 & 75/180 & 0/540 & 10 & 16.82 & 0.37 \\
+Bound only & 154/180 & 0/180 & 0/540 & 14 & 16.10 & 1.23 \\
+Both & 175/180 & 75/180 & 0/540 & 5 & 16.90 & 0.32 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

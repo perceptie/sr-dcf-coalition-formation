@@ -1,0 +1,13 @@
+\begin{table}[!ht]
+\centering
+\caption{Full system minus comparator. The columns give task differences and timeout differences in percentage points, each with its interval and Holm-adjusted test. Risk intervals resample pooled rates within layout strata. Signed ranks use nonzero differences in scenario rates where both arms have contracts. The data file \texttt{paired\_statistics.csv} reports valid and nonzero counts. Rows retain the original adjustment families.}
+\label{tab:s8_tier7}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ll rrrr@{}}
+\toprule
+\textbf{Tier (Regime)} & \textbf{Comparator} & \textbf{$\Delta C$ [95\% CI]} & \textbf{Holm $p$ ($C$)} & \textbf{$\Delta\text{Risk}$ [95\% CI] (pp)} & \textbf{Holm $p$ (Risk)} \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\end{table}

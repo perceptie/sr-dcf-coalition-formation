@@ -1,0 +1,13 @@
+\begin{table}[!ht]
+\centering
+\caption{Completed tasks with and without explicit graph features. The paired difference subtracts the ablated policy. The last two columns give absolute completions.}
+\label{tab:s6_tier4}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l rrr rr@{}}
+\toprule
+\textbf{Graph and retry rule} & \textbf{\Srdcf{} $C$ (Rate)} & \textbf{w/o DAG $C$} & \textbf{Paired $\Delta C$ [95\% CI] (Holm $p$)} & \textbf{PCFARev} & \textbf{HeteroMRTA} \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\end{table}

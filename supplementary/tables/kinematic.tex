@@ -1,0 +1,31 @@
+\begin{table*}[!t]
+\centering
+\caption{Completed tasks, assembly timeouts and fleet distance in metres per mission. Parentheses give scenario counts. The scarce AT condition is a subset of A. The five variants below SR-DCF were trained separately.}\label{tab:kinematic}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}
+\toprule
+Policy & \multicolumn{3}{c}{A (640)} & \multicolumn{3}{c}{Scarce AT (160)} & \multicolumn{3}{c}{B (60)} & \multicolumn{3}{c}{C1 (120)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+ & $C$ & TO & m & $C$ & TO & m & $C$ & TO & m & $C$ & TO & m \\
+\midrule
+Route screen & 7.52 & 0.21 & 74.6 & 3.98 & 0.09 & 34.6 & 6.70 & 0.27 & 53.9 & 10.58 & 0.53 & 74.9 \\
+Straight-line screen & 8.15 & 1.26 & 89.4 & 4.27 & 0.51 & 39.6 & 8.88 & 3.10 & 93.8 & 11.03 & 2.00 & 85.9 \\
+Patrol & 15.84 & 1.15 & 584.5 & 17.54 & 0.85 & 649.3 & 13.83 & 1.52 & 673.0 & 19.38 & 2.23 & 581.9 \\
+Immediate auction & 9.71 & 4.24 & 131.8 & 4.36 & 1.06 & 46.4 & 12.68 & 10.55 & 203.7 & 14.34 & 7.77 & 164.0 \\
+PCFARev & 17.68 & 8.56 & 279.5 & 22.76 & 11.89 & 388.2 & 19.53 & 18.77 & 357.4 & 19.08 & 9.98 & 228.4 \\
+HeteroMRTA adaptation & 14.27 & 16.19 & 362.2 & 15.19 & 16.91 & 390.2 & 11.87 & 25.06 & 375.8 & 19.23 & 19.71 & 337.8 \\
+Rolling MILP & 17.80 & 1.14 & 273.0 & 23.20 & 1.56 & 377.1 & 20.87 & 0.13 & 348.8 & --- & --- & --- \\
+\midrule
+Greedy staging & 10.35 & 0.71 & 199.6 & 5.60 & 0.31 & 115.5 & 12.82 & 0.45 & 330.8 & 12.97 & 0.18 & 270.4 \\
+Intention heuristic & 13.75 & 0.73 & 233.3 & 10.91 & 0.42 & 187.3 & 16.25 & 0.20 & 344.3 & 18.29 & 0.08 & 381.1 \\
+\textbf{SR-DCF} & 16.91 & 0.88 & 301.3 & 20.44 & 0.99 & 378.7 & 17.98 & 0.12 & 357.7 & 19.89 & 0.09 & 426.9 \\
+\midrule
+Without staging & 13.23 & 0.41 & 175.8 & 15.21 & 0.57 & 212.1 & 7.84 & 0.00 & 64.1 & 13.21 & 0.02 & 100.1 \\
+Without gate & 16.00 & 4.15 & 270.3 & 18.71 & 2.92 & 334.1 & 15.51 & 8.42 & 294.1 & 19.69 & 8.02 & 409.9 \\
+Without intentions & 16.46 & 0.92 & 343.8 & 19.49 & 1.00 & 451.0 & 16.21 & 0.30 & 393.0 & 19.70 & 0.18 & 431.0 \\
+Without revision & 16.28 & 0.80 & 314.5 & 19.03 & 0.93 & 374.9 & 16.24 & 0.12 & 346.7 & 19.12 & 0.17 & 411.9 \\
+Without route edges & 16.36 & 1.18 & 412.6 & 19.32 & 1.37 & 533.2 & 16.94 & 0.26 & 482.4 & 19.80 & 0.09 & 525.4 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize A averages 18 tasks per mission. Scarce AT and B have 24, C1 has 20. The dash indicates an unevaluated condition. The policy label in bold identifies the reference throughout.\end{minipage}
+\end{table*}

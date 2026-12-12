@@ -1,0 +1,36 @@
+\begin{table}[!ht]
+\centering
+\caption{Wireless conditions at 8\,m range. The matched series changes order at equal request budgets. For reference, independent 40\% loss without site arbitration yields 29 conflicting claims in 120 peer-only runs. MAC and wall rows show the 40\% base loss subset. DB and SB count double bookings and conflicting task claims. Idle grant time is in site-seconds per mission. Wall drops and conflicts are totals. Clock offsets are bounded in milliseconds.}
+\label{tab:s4_wireless}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ll rrrrr@{}}
+\toprule
+\textbf{Regime} & \textbf{Protocol} & $C$ & TO & Idle (site$\cdot$s) & DB / SB & Wall Drops \\
+\midrule
+\texttt{matched R=8 p=0.0} & \texttt{eager} & 19.92 & 0.18 & 0.0 & 0 / 0 & --- \\
+\texttt{matched R=8 p=0.0} & \texttt{qf} & 19.89 & 0.01 & 0.0 & 0 / 0 & --- \\
+\texttt{matched R=8 p=0.2} & \texttt{eager} & 17.92 & 0.05 & 129.1 & 0 / 0 & --- \\
+\texttt{matched R=8 p=0.2} & \texttt{qf} & 19.84 & 0.06 & 0.4 & 0 / 0 & --- \\
+\texttt{matched R=8 p=0.4} & \texttt{eager} & 9.44 & 0.21 & 224.8 & 0 / 0 & --- \\
+\texttt{matched R=8 p=0.4} & \texttt{qf} & 17.45 & 0.40 & 11.4 & 0 / 0 & --- \\
+\texttt{matched R=8 p=0.6} & \texttt{eager} & 2.68 & 0.34 & 248.5 & 0 / 0 & --- \\
+\texttt{matched R=8 p=0.6} & \texttt{qf} & 6.06 & 1.03 & 23.8 & 0 / 0 & --- \\
+\texttt{MAC R=8 p=0.4 coll=0.15} & \texttt{eager} & 6.60 & 0.27 & 238.3 & 0 / 0 & --- \\
+\texttt{MAC R=8 p=0.4 coll=0.15} & \texttt{p2p} & 17.23 & 1.48 & --- & 0 / 48 & --- \\
+\texttt{MAC R=8 p=0.4 coll=0.15} & \texttt{qf} & 15.70 & 0.58 & 12.3 & 0 / 0 & --- \\
+\texttt{MAC R=8 p=0.4 coll=0.30} & \texttt{eager} & 3.87 & 0.38 & 251.7 & 0 / 0 & --- \\
+\texttt{MAC R=8 p=0.4 coll=0.30} & \texttt{p2p} & 14.70 & 1.36 & --- & 0 / 56 & --- \\
+\texttt{MAC R=8 p=0.4 coll=0.30} & \texttt{qf} & 12.33 & 0.85 & 12.0 & 0 / 0 & --- \\
+\texttt{NLOS R=8 p=0.4 wall=0.25} & \texttt{eager} & 9.17 & 0.28 & 221.8 & 0 / 0 & 21,758 \\
+\texttt{NLOS R=8 p=0.4 wall=0.25} & \texttt{p2p} & 17.99 & 1.28 & --- & 0 / 34 & 22,612 \\
+\texttt{NLOS R=8 p=0.4 wall=0.25} & \texttt{qf} & 16.95 & 0.56 & 11.3 & 0 / 0 & 22,603 \\
+\texttt{NLOS R=8 p=0.4 wall=0.50} & \texttt{eager} & 9.43 & 0.18 & 222.9 & 0 / 0 & 41,322 \\
+\texttt{NLOS R=8 p=0.4 wall=0.50} & \texttt{p2p} & 18.13 & 1.25 & --- & 0 / 38 & 44,668 \\
+\texttt{NLOS R=8 p=0.4 wall=0.50} & \texttt{qf} & 16.60 & 0.46 & 10.6 & 0 / 0 & 41,742 \\
+\texttt{clock R=8 p=0.4 skew=50} & \texttt{qf/guard} & 17.45 & 0.40 & 11.5 & 0 / 0 & --- \\
+\texttt{clock R=8 p=0.4 skew=50} & \texttt{qf/unguarded} & 17.45 & 0.40 & 11.4 & 0 / 0 & --- \\
+\texttt{clock R=8 p=0.4 skew=100} & \texttt{qf/guard} & 17.45 & 0.40 & 11.4 & 0 / 0 & --- \\
+\texttt{clock R=8 p=0.4 skew=100} & \texttt{qf/unguarded} & 17.45 & 0.40 & 11.2 & 0 / 0 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

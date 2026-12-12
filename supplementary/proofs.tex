@@ -1,0 +1,112 @@
+\section{Why the time of commitment matters}
+
+\subsection{The feasible set can be empty on a connected map}
+\begin{proposition}[The stationary test and its moving counterpart]
+For an open task $u$, let $I$ be the robots that could bid in the absence of a travel-time test. Let $\Cset_u$ be the skill- and size-feasible teams. For estimated travel times $e_i$, define
+\[
+ A(e,W)=\{i\in I:e_i\le W\},\qquad
+ B(e)=\min_{S\in\Cset_u,\,S\subseteq I}\max_{i\in S}e_i .
+\]
+An empty minimum is infinite. A covering team survives screening exactly when $B(e)\le W$. Route screening can exclude a team admitted by a straight-line test. On a connected map with $M$ tasks, stationary route screening can exclude every indispensable visitor forever. On that same instance, immediate binding with continuous progress and instantaneous retries needs $M(\lceil D/(vW)\rceil-1)$ timeouts to match the completion time of staging.
+\end{proposition}
+
+\begin{proof}
+Every path from $x_i$ to the centre $y_u$ has length at least $\|x_i-y_u\|$. Inside the service disk both estimates are zero. Outside it, subtracting the radius, taking the positive part and dividing by nominal speed preserves the inequality. Thus $A(\eta,W)\subseteq A(e^{\rm straight},W)$, with equality exactly when no eligible robot straddles the threshold. Increasing $W$ preserves every admitted team. The minimum in $B$ is over finitely many teams, so a finite value at most $W$ supplies a witness. Conversely any surviving team bounds the minimum from above. An exhaustive allocator that always takes a witness awards immediately. Without one, if the task stays open, idle robots remain stationary and the eligibility, information and threshold stay fixed, induction over decision times rules out an award.
+
+For the construction, keep the integer grid cells on vertical lines $x=4j,4j+2$ from $y=0$ to $L$ for $j=0,\ldots,M-1$, $L\ge1$. Connect their tips with the entire horizontal row from $x=0$ to $4M-2$ at height $L$. Use four-neighbour motion with unit edges. A resident and point task occupy $(4j+2,0)$ and a visitor starts at $(4j,0)$. Give this pair private, complementary skills and require exactly these two robots. The construction allows the number of skills to grow with $M$. It is separate from the four-skill benchmark.
+
+All tasks open at zero. Set the common deadline to $H=D/v+p$ with $D=2L+2$, service duration $p>0$ and nominal speed $v$. The unique shortest path climbs $L$, traverses two edges and descends $L$. Choose $2\le vW\le D/2$. Each straight-line estimate passes and each route estimate for a visitor fails. Under immediate binding, attempt $j$ ends after at most $jvW$ cumulative travel before the last arrival. The smallest adequate number of attempts is $\lceil D/(vW)\rceil$ because presence at expiry counts. There are at least two attempts, so the failed count per task is at least half this number. With staging the visitor leaves at zero and the pair binds at $D/v-W+\delta$, $0\le\delta\le W$. The residual trip lasts $W-\delta$. The independent pairs use disjoint routes. Both moving policies finish at $H$, and no visitor can finish earlier.
+\end{proof}
+
+\subsection{A failed ancestor and a shared join}
+\begin{theorem}[Loss under finite retry budgets]
+Consider a finite DAG on the $M$ jobs externally released by $H$, including jobs that remain locked. Let $F$ be tasks that abort on exhaustion of a finite attempt budget, and let $D_F$ be the union of these tasks and their strict descendants. If every parent must complete for a task to unlock, $M-C\ge |D_F|\ge |F|$. For the stochastic claim assume that every unlocked job is tried until it succeeds or fails $K$ times, with no truncation by time or resources. Assume all potential trials are mutually independent across jobs and attempts, each failing with probability $q$. The completion probability at a vertex with $a$ distinct ancestors is $(1-q^K)^{a+1}$. For chains and two-parent joins a single attempt can separate staging from both stationary screening and immediate commitment by all $M$ tasks.
+\end{theorem}
+\begin{proof}
+Every child of an aborted job lacks a required parent. Following directed paths proves the first inequality. An aborted vertex had to unlock, so it cannot be a descendant of another aborted vertex. The second inequality is therefore strict if and only if some abort has a descendant. The first is attained whenever all jobs outside the union finish.
+
+Assign $K$ independent potential attempts to each vertex before execution. The indicator that at least one would succeed has mean $s=1-q^K$. A vertex finishes precisely when its own indicator and all distinct ancestor indicators are one. The product has expectation $s^{a+1}$. In a chain of length $L$, full survival is $s^L$ and the mean number finished is $\sum_{j=1}^L s^j=s(1-s^L)/(1-s)$ for $s<1$, with limit $L$ at one. An independent $d$-parent join unlocks with probability $s^d$ when all parents are roots. In a diamond the two middle vertices share a root. The four expected indicators are $s,s^2,s^2,s^4$. The last vertex unlocks with probability $s^3$.
+
+Finally, give each vertex a private aisle pair from Proposition~1 on a common connected grid. Release all vertices at zero and allow movement towards a task only after unlocking. Give the graph $d_{\max}$ levels, either chains of length $d_{\max}$ or independent two-root joins with $d_{\max}=2$. Choose $H=d_{\max}(D/v+p)$. No root passes the stationary test. Immediate commitment loses every root on its first attempt. With staging each level takes at most $D/v+p$, so all levels finish by $H$ without a timeout.
+\end{proof}
+
+\subsection{What a task site guarantees}
+\begin{theorem}[Delivery, authority and acquisition order]
+Consider a nominated team of $k$ robots including its coordinator. Put $n=k-1$. With timely, independent packet losses of probability $p$ on each in-range link, one proposal and one acknowledgement per peer, $1+r$ commit opportunities and no competing ballots or site, the probabilities of full and partial commitment are
+\[
+ P_{\rm full}=(1-p)^{2n}(1-p^{1+r})^n,\qquad
+ P_{\rm partial}=(1-p)^{2n}[1-(1-p^{1+r})^n]\le (1-p)^{2n}np^{1+r}.
+\]
+Local progress in disconnected groups can violate task uniqueness. Under the site and robot rules below, a guard of $2\Delta$ guarantees unique authority for arbitrary delivery traces. It is sharp when old bindings can last up to their fence and new grants can take effect immediately. Conditional on an active grant with $m$ usable independent reply opportunities and no other veto, quorum first reduces the probability of an idle grant by $(1-p^m)[1-(1-p)^{2n}]$ relative to site first.
+\end{theorem}
+\begin{proof}
+A decision in the peer-only model requires $2n$ successful deliveries. Conditional on decision, all $1+r$ copies miss a particular peer with probability $p^{1+r}$. Taking the product for full delivery, its complement for partial delivery and a union bound proves the formulas. They assume leases valid throughout delivery. The coordinator alone counts as partial if $n>0$.
+
+For a counterexample take a point job at the origin and two disjoint covering pairs travelling at speed $v$. If $2v(W-\delta)>R$, choose $R/2<x<v(W-\delta)$ and place the pairs close to $(-x,0)$ and $(x,0)$. Keep their internal separations small enough to preserve the strict inequalities and hold positions through the exchange. Each group sees an admissible team and no competing group. A rule that commits on each of those isolated views produces two decisions even without loss. With positive eligibility radius and $0<p<1$, put both pairs inside $R/2$ of the site. Losing every cross-group election message and delivering the finite internal exchanges has positive probability. A rule requiring a global voter or abstaining on a missing roster has a different progress premise.
+
+For exclusion, each proposal specifies a task, coordinator, fresh epoch, fixed roster and absolute robot expiry $F_r$. Participants are non-Byzantine and messages have authentic provenance. The site retains its state and orders requests atomically. It grants only if available, acknowledges a matching duplicate without extending the expiry, and refuses new grants after terminal completion. No identifier or timestamp wraps while an old message could still be accepted. A local prepare is exclusive. The coordinator needs all votes, a live acquisition and a timely matching grant. Each peer accepts only on its own live matching ballot. Release clears that authority, and stale decisions cannot recreate it. These transitions preserve at most one binding per robot by induction over local events.
+
+Let all monotone clocks satisfy $|c_j(t)-t|\le\Delta$. A binding is valid only while $c_i(t)<F_r$ and physical release is enforced by the fence, accounting for enforcement lag. A bound member therefore implies $t<F_r+\Delta$. A subsequent grant requires $c_{\rm site}(t')\ge F_s$, so $t'\ge F_s-\Delta=F_r+\Delta$. No interval overlaps. Loss, delay, duplication and reordering cannot advance this lower bound. For a guard $g<2\Delta$, take slow old robots with offset $-\Delta$ and a fast site with offset $+\Delta$. Regrant is possible at $F_r+g-\Delta<F_r+\Delta$. Disjoint, ready teams can overlap. The site must cover the service tail as well as assembly. For example, a grant at 0.2\,s covering only 8\,s expires before a team bound at 1.2\,s can assemble at 9.2\,s and serve until 11.8\,s. For liveness choose the earliest possible robot release $F_r-\Delta$ later than the latest delivery, assembly, service and monitoring tail. Exclusivity alone does not ensure this.
+
+With site-first acquisition an active grant is used only if all $2n$ peer messages arrive and at least one reply arrives, with probability $(1-p)^{2n}(1-p^m)$. When the grant is requested only after quorum, the peer condition already holds. Subtraction gives the stated reduction. A duplicate request can earn an extra reply. For two independent requests, conditional on at least one arriving, both arrive with probability $(1-p)^2/(1-p^2)=(1-p)/(1+p)$ for $p<1$. With three normal replies the ideal conditional quorum-first idle probability then becomes $p^3[1-(1-p)^2/(1+p)]$ if all four opportunities are timely. This calculation concerns proportions of grants, not the time integrated across sites.
+\end{proof}
+
+\subsection{How much slack must remain?}
+\begin{proposition}[Sharp binding margins]
+At a common snapshot suppose $\eta_i\le W-\delta$ and actual motion time is bounded by $\eta_i/(1-\epsilon)$, $0\le\epsilon<1$. Early arrivals wait. Charge $\ell\ge0$ of handshake delay inside the window and assume any earlier movement preserves the bound or is rechecked. For continuous, origin-aligned periodic and unknown-phase periodic monitors of period $h$, respectively, the smallest uniform margins are
+\[
+ \epsilon W+(1-\epsilon)\ell,\qquad
+ W-(1-\epsilon)(h\lfloor W/h\rfloor-\ell),\qquad
+ \epsilon W+(1-\epsilon)(h+\ell).
+\]
+Each expression presumes the corresponding usable time $B$ is at least $\ell$.
+\end{proposition}
+\begin{proof}
+The latest possible arrival is $\ell+(W-\delta)/(1-\epsilon)$. It must fit by $B=W$ for continuous monitoring or $B=h\lfloor W/h\rfloor$ when ticks start at binding. With arbitrary phase the last observation by expiry can approach $W-h$ from above. Requiring arrival by $W-h$ suffices. Solving each inequality gives the three margins. With any smaller nonnegative margin a limiting member travelling at the allowed slowest speed can arrive after the last usable observation. In the third case choose the observation phase sufficiently close to the limiting one. The counterexample uses the continuous deadline for acceptance. In the implementation presence is tested before timeout at each discrete check, so an arrival first observed just beyond expiry may count.
+
+Fix a team with nominal bottleneck $T$ at $t$. If remaining nominal time decreases at unit rate down to zero and the team binds instantly at its first opportunity, it binds at $t+\max(0,T-W+\delta)$ and finishes at $t+T+p_u$. Now allow the stated slowdown throughout the journey and one handshake pause of length $\ell$. Assume no further delay, timely assembly and uninterrupted presence. Under continuous observation it suffices that $\min(d_u,H)\ge t+\ell+T/(1-\epsilon)+p_u$. If $t$ is a tick and both service start and completion are checked on the same grid of period $h>0$, a sufficient condition is
+\[
+ \min(d_u,H)\ge t+h\left\lceil\frac{\ell+T/(1-\epsilon)}{h}\right\rceil
+              +h\left\lceil\frac{p_u}{h}\right\rceil .
+\]
+The first ceiling accounts for observing assembly and the second for confirming service completion. With continuous timing and release at service completion, a fixed roster bound throughout assembly duration $A$ and service occupies $|S|(A+p_u)$ robot-seconds by integration. The disjoint final task outcomes give $C=M-N_0-N_f$ and hence the paired identity by subtraction.
+\end{proof}
+
+\subsection{What can be inferred from an incomplete arrival record?}
+\begin{proposition}[Censoring, clipping and detection]
+For a genuine timeout with a member still missing at $W$, the maximum of observed first-arrival residuals and the fallback in the main text is no greater than the maximum complete residual. The clipped update obeys the pathwise identity in the main text. Under a constant measured speed ratio $\rho<\theta<\widehat\rho_0$ with smoothing weight $0<\lambda<1$, confirmation after $m$ consecutive eligible samples below $\theta$ occurs at sample
+\[
+ k_{\rm det}=m+\left\lfloor\frac{\log[(\theta-\rho)/(\widehat\rho_0-\rho)]}{\log(1-\lambda)}\right\rfloor .
+\]
+\end{proposition}
+\begin{proof}
+Write $g(b)=(W-b)/D(b)$. It decreases for $D=1$, and for $D=\max(0.5\,{\rm s},b)$ it is decreasing and continuous across the breakpoint, since above it $g(b)=W/b-1$. For any missing member with latent arrival $\tau_i\ge W$, its complete residual is at least $g(b_i)\ge g(\max_j b_j)$. Taking the maximum with the observed residuals preserves the bound. This step requires an unarrived member at the cutoff. An interruption after all first arrivals does not supply such a witness.
+
+For settled contract $t$, write $z_t=\alpha_t+\gamma(\alpha_*-E_t)$, $L_t=(a-z_t)_+$ and $U_t=(z_t-b)_+$. Since $\alpha_{t+1}=z_t+L_t-U_t$, summation yields
+\[
+ \gamma T(\overline E_T-\alpha_*)=\alpha_1-\alpha_{T+1}+\sum_{t=1}^T(L_t-U_t).
+\]
+The endpoint is bounded in magnitude by $b-a$. With $a=0.005$, the ratio of the legacy and tight endpoint bounds is $(0.495/0.02)/(0.295/0.05)=495/118$. The projection term need not vanish. For instance an all-timeout stream can keep the level at the lower limit.
+
+Finally $\widehat\rho_k=\rho+(\widehat\rho_0-\rho)(1-\lambda)^k$. Strict crossing requires the smallest integer strictly larger than the log ratio. Adding $m-1$ gives the claimed formula. With $(\widehat\rho_0,\rho,\theta,\lambda,m)=(1,0.5,0.7,0.35,3)$ the first crossing occurs at sample three and confirmation at five. Only eligible intervals advance this count.
+\end{proof}
+
+\subsection{Actor and radio costs}
+\begin{proposition}[Costs per inference and proposal]
+For $n$ robots and $m$ tasks in the local graph, dense attention with width $d$ and fixed depth takes $\Theta((n^2+m^2+nm)d+(n+m)d^2)$ operations given the features. The SR-DCF actor has 110,222 parameters. A staging payload uses $K_s+3$ scalar slots for $K_s$ skills. With at most one delivery to each recipient per transmitted frame, the specified quorum-first schedule transmits at most $k+13$ frames for one proposal including the shared beacon.
+\end{proposition}
+\begin{proof}
+The two node types give $n^2+m^2$ within-type and $2nm$ directed cross-type pairs. Scoring and aggregating each pair costs order $d$ with a fixed number of heads. Node projections and feed-forward layers cost order $d^2$ per node. Edge encoding of fixed input and hidden widths costs $O(nmd)$. Route planning and coalition search are separate. The depth feature $d_c/(d_c+2)$ and descendant share $|\mathrm{Desc}(u)|/\max(1,M)$ remain in $[0,1)$ for every finite directed acyclic graph.
+
+A biased affine layer has $P(u,v)=(u+1)v$ parameters. Each block uses four projections, two affine normalizations and a two-layer feed-forward map. Counting stored weights once, including shared blocks, gives
+\begin{align*}
+ B&=4P(64,64)+256+P(64,32)+P(32,64),\\
+ P_{\rm actor}&=P(15,64)+P(26,64)+4B+P(14,24)+P(24,68)\\
+ &\quad+P(192,64)+P(64,64)+P(68,64)+2P(64,1)=110{,}222 .
+\end{align*}
+The critic is absent at inference. With a header for sender and tick the payload adds target, time estimate and phase to the skills. Count one transmission per broadcast. One proposal, $k-1$ replies, two requests, three grant replies and one echo, three peer decisions and a beacon copy, and three site decisions give
+\[
+ 1+(k-1)+2+4+4+3=k+13.
+\]
+Excluding the regular beacon gives $k+12$ additional frames. Excluding the echo and site decisions from the inclusive count gives $k+9$ for that subset alone. Link-layer retransmissions and other proposals are outside this count. Duplicate delivery of a request could trigger further echoes without extending the lease. This affects message counts but preserves Theorem~3. Roster length can affect bytes. The register uses a signed 32-bit holder, unsigned 32-bit epoch and expiry, a flag byte and three padding bytes.
+\end{proof}

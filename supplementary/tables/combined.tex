@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Coupled tests. Risk is a percentage. Unopened counts descendants still locked at the horizon, including those with unfinished parents. Figure 6c counts only those blocked by ancestor failure. Partial deliveries and conflicting task claims (splits) are totals over each arm.}\label{tab:combined}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Policy & \multicolumn{2}{c}{7a, 40\% loss} & \multicolumn{2}{c}{7b, join} & \multicolumn{5}{c}{7c, rigid body} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-10}
+ & $C$ & Risk & $C$ & Unopened at $H$ & $C$ & TO / contracts & Risk & Partial & Splits \\
+\midrule
+\textbf{Full system} & 8.74 & 3.63 & 12.51 & 1.78 & 10.88 & 62 / 1375 & 4.51 & 6 & 0 \\
+Site first & 4.80 & 3.72 & 8.33 & 3.76 & 8.03 & 73 / 1040 & 7.02 & 4 & 0 \\
+Peer only & 8.88 & 6.65 & 12.85 & 1.65 & 10.73 & 121 / 1420 & 8.52 & 18 & 8 \\
+Fixed 0.5 s & 9.63 & 11.73 & 12.03 & 2.16 & 11.12 & 372 / 1714 & 21.70 & 19 & 0 \\
+Fixed 1.5 s & 9.34 & 9.41 & --- & --- & 11.08 & 316 / 1654 & 19.11 & 11 & 0 \\
+Intention heuristic & 3.60 & 3.51 & 4.80 & 4.53 & 10.50 & 24 / 450 & 5.33 & 5 & 0 \\
+Hetero + fixed & 2.66 & 23.80 & 2.39 & 5.68 & 4.23 & 245 / 774 & 31.65 & 4 & 0 \\
+PCFARev + fixed & 5.83 & 22.84 & 4.63 & 4.90 & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize The 7c totals cover 120 executions per learned arm and 40 for the deterministic intention heuristic. Fixed gates use nominal travel and a constant margin. Hetero and PCFARev use the 0.5 s margin. The full system uses the relative score with a 10\% target.\end{minipage}
+\end{table*}

@@ -32,12 +32,12 @@
     "RAS gain, target, initialization and binary histories": 1536,
     "P6 ACK, ACQUIRE and OK outcomes": 2304
   },
-  "utc": "2026-12-10T15:30:19.374555+00:00",
-  "python": "3.12.14",
+  "utc": "2026-12-12T07:23:27.427822+00:00",
+  "python": "3.11.16",
   "sympy": "1.14.0",
   "artifact_sha256": {
     "verify_theorems_ras.py": "96800dcc349b343ebde86f90f2ea2425b4209922885bea7e39aabe167cc12431",
-    "formal_theorems_ras.md": "648d3711f91414216b9364ac837679ed43cff0ed926e8f38f74a724c7a5dea88"
+    "formal_theorems_ras.md": "5b4326d554875fa43fad75d8ff8d714499656264101c1bd958c158bc359c4d84"
   },
   "scope": "Exact symbolic laws, real-linear fence infeasibility, finite model checks, and dossier integrity. No empirical mission or weight verification."
 }

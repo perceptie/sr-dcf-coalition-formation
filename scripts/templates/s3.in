@@ -1,0 +1,13 @@
+\begin{table}[!ht]
+\centering
+\caption{Completions by checkpoint. Percentages are mean per-mission rates. The last two columns average over all three checkpoints.}
+\label{tab:s3_perseed}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ll rrr rr@{}}
+\toprule
+\textbf{Subset} & \textbf{Family} & \textbf{Seed 730101} & \textbf{Seed 730202} & \textbf{Seed 730303} & \textbf{Pooled $C$} & \textbf{Pooled TO} \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\end{table}

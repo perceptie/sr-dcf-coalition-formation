@@ -1,0 +1,17 @@
+\begin{table}[!ht]
+\centering
+\caption{Feature indices used by the local actor. $L$ is the map side length and $H$ the horizon. The table uses the implementation symbols for the site, demand and nominal arrival time.}
+\label{tab:s1_features}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l r p{11.8cm}@{}}
+\toprule
+\textbf{Tensor} & \textbf{Dim} & \textbf{Indices and normalization (\texttt{env/observations.py})} \\
+\midrule
+Robot nodes $\vecb{x}_i^R$ & 15 & \texttt{[0:2]} relative position $(\vecb{x}_j-\vecb{x}_0)/L$; \texttt{[2]} nominal speed $v_j/1.1$; \texttt{[3:7]} 4 active capability channels $\vecb{c}_j$ ($K_s=4$) plus zero-padded \texttt{[7]}; \texttt{[8]} idle \& cooldown-ready flag; \texttt{[9]} soft-staging flag; \texttt{[10]} bound flag; \texttt{[11]} remaining bound contract time $/H$ (if within comm); \texttt{[12]} staged target normalized ETA $/W$; \texttt{[13]} ego self-indicator; \texttt{[14]} normalized Euclidean distance $\|\vecb{x}_j-\vecb{x}_0\|_2/L$. \\
+Task nodes $\vecb{x}_u^T$ & 26 & \texttt{[0:2]} relative site $(\vecb{q}_u-\vecb{x}_0)/L$; \texttt{[2:6]} 4 active requirement channels $\vecb{r}_u$ plus zero-padded \texttt{[6]}; \texttt{[7:11]} 4 active residual-deficit channels after staged peers (excluding ego's prior bid) plus zero-padded \texttt{[11]}; \texttt{[12]} peer fill ratio $\mathrm{count}/K_u$; \texttt{[13:16]} staged peers' min/mean/max ETA $/W$; \texttt{[16]} reward $/60$; \texttt{[17]} service duration $/5$; \texttt{[18]} deadline slack $/H$; \texttt{[19]} elapsed time since release $/H$; \texttt{[20]} remembered non-open non-terminal flag (\texttt{status\_memory==2}; active/bound or past-deadline, while terminal completed/aborted status~3 tasks are excluded from visible nodes); \texttt{[21]} ego staging-hysteresis indicator; \texttt{[22:24]} cardinality bounds $q_u/4, K_u/4$; \texttt{[24:26]} bounded DAG depth $d_{\mathrm{crit}}/(d_{\mathrm{crit}}+2)$ (note $f(2)=1/2, f(4)=2/3$) and $|\mathrm{Desc}(u)|/\max(1,M)$ (zeroed under flat tasks or \texttt{no\_dag\_feat}). \\
+Directed edges $\vecb{e}_{iu}^E$ & 14 & \texttt{[0]} geodesic ETA $/W$; \texttt{[1]} geodesic/Euclidean detour ratio; \texttt{[2]} normalized slack $1-\eta/W$; \texttt{[3]} static-buffer feasibility $\mathbf{1}[\eta \le W-\delta]$; \texttt{[4]} $|\eta-\bar{\eta}_{\mathrm{peer}}|/W$; \texttt{[5:7]} residual-deficit gain \& surplus fraction; \texttt{[7:9]} full-requirement gain \& surplus fraction; \texttt{[9]} deadline margin $/H$; \texttt{[10]} currently staged flag; remove the candidate's prior bid before computing entries 11--13. \texttt{[11]} coalition-closure flag (zero remaining deficit \& $\mathrm{count}+1\ge q_u$); \texttt{[12]} scarce-skill weighted marginal contribution; \texttt{[13]} signed team capacity pressure $\pm(\mathrm{count}+1)/K_u$ (negative when full/overfull with unmet deficit). \\
+\midrule
+\multicolumn{3}{@{}p{14.2cm}@{}}{\emph{HeteroMRTA adaptation (\texttt{observations.py:110--125}):} Uses the same backbone dimensions and 3-seed MAPPO curriculum, but clears staging/hysteresis channels (\texttt{r[:,9]=t[:,21]=0}), replaces geodesic ETAs with straight-line Euclidean travel $/H$, zeros the edge tensor except \texttt{edge[:,:,0]=travel/H}, and applies open/overlap/deadline feasibility masking without soft staging.} \\
+\bottomrule
+\end{tabular}
+\end{table}

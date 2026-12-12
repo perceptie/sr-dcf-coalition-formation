@@ -1,0 +1,14 @@
+\begin{table}[!ht]
+\centering
+\caption{Validation history and export agreement. The first and last rates use updates 0 and 180. The selected update maximizes validation completion. The last column gives maximum absolute logit errors at selection and at the end.}
+\label{tab:s2_models}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l rrrrrrrr@{}}
+\toprule
+\textbf{Family} & \textbf{Seed} & \textbf{Initial} & \textbf{Final} & \textbf{Final Ret.} & \textbf{Best Upd.} & \textbf{Best Rate} & \textbf{Time (h)} & \textbf{Logit error (best / final)} \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\end{table}

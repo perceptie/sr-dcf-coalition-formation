@@ -1,0 +1,22 @@
+\begin{table}[!ht]
+\centering
+\caption{Completed tasks with and without explicit graph features. The paired difference subtracts the ablated policy. The last two columns give absolute completions.}
+\label{tab:s6_tier4}
+\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l rrr rr@{}}
+\toprule
+\textbf{Graph and retry rule} & \textbf{\Srdcf{} $C$ (Rate)} & \textbf{w/o DAG $C$} & \textbf{Paired $\Delta C$ [95\% CI] (Holm $p$)} & \textbf{PCFARev} & \textbf{HeteroMRTA} \\
+\midrule
+\texttt{chain3 soft} & 15.13 (84.0\%) & 15.79 & -0.67 [-1.32, +0.14] (p=0.178) & 17.60 & 12.81 \\
+\texttt{chain3 strict} & 14.85 (82.5\%) & 15.54 & -0.69 [-1.35, +0.08] (p=0.193) & 2.78 & 0.98 \\
+\texttt{forkjoin soft} & 14.29 (79.4\%) & 14.62 & -0.33 [-1.32, +0.64] (p=1.000) & 17.88 & 13.09 \\
+\texttt{forkjoin strict} & 14.17 (78.7\%) & 14.39 & -0.23 [-1.24, +0.74] (p=1.000) & 4.93 & 1.98 \\
+\texttt{chain4 soft} & 13.49 (84.3\%) & 14.36 & -0.87 [-1.29, -0.40] (p=0.011) & 15.70 & 11.50 \\
+\texttt{chain4 strict} & 13.16 (82.2\%) & 14.08 & -0.92 [-1.43, -0.38] (p=0.024) & 1.88 & 0.63 \\
+\texttt{chain5 soft} & 16.33 (81.7\%) & 16.59 & -0.26 [-0.78, +0.29] (p=1.000) & 18.85 & 12.05 \\
+\texttt{chain5 strict} & 15.94 (79.7\%) & 16.13 & -0.19 [-0.83, +0.41] (p=1.000) & 1.88 & 0.50 \\
+\texttt{diamond soft} & 14.37 (89.8\%) & 14.50 & -0.13 [-0.63, +0.35] (p=1.000) & 15.88 & 12.15 \\
+\texttt{diamond strict} & 13.94 (87.1\%) & 14.34 & -0.40 [-0.85, +0.08] (p=0.752) & 2.33 & 0.71 \\
+\bottomrule
+\end{tabular}
+\end{table}
