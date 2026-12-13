@@ -1,5 +1,5 @@
-- Robots can approach a task together while remaining free to change targets.
-- Staging gains 4.07 tasks at 8 s and 0.02 at 16 s in matched simulations.
-- Speed measurements during approach help screen teams before commitment.
-- Polling peers before reserving a site gains 8.01 tasks at 40% packet loss.
-- In coupled simulation, adaptive admission cuts timeout risk from 21.70% to 4.51%.
+- We derive the least travel a fixed team needs outside binding contracts.
+- Robots can approach a job while remaining free to choose another.
+- In rigid-body tests, staging gained 4.07 jobs over masking at 8 s and 0.02 at 16 s.
+- At 40% independent packet loss, voting before booking gained 8.01 jobs per mission.
+- In 120 pairs, adaptive vs. 0.5 s gave 204 more first-try successes, 29 fewer total.

@@ -1,13 +1,13 @@
 \begin{table}[!ht]
 \centering
-\caption{Completed tasks with and without explicit graph features. The paired difference subtracts the ablated policy. The last two columns give absolute completions.}
+\caption{Precedence tests with retries or one attempt. The two explicit graph features are downstream depth and descendant share. The paired contrast subtracts the separately trained policy without them. Rates in parentheses use all jobs. The last two columns give completions by the timing auction and the HeteroMRTA adaptation.}
 \label{tab:s6_tier4}
-\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}l rrr rr@{}}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-\textbf{Graph and retry rule} & \textbf{\Srdcf{} $C$ (Rate)} & \textbf{w/o DAG $C$} & \textbf{Paired $\Delta C$ [95\% CI] (Holm $p$)} & \textbf{PCFARev} & \textbf{HeteroMRTA} \\
+Graph and rule & SR-DCF $C$ (rate) & No features & $\Delta C$ [95\% CI] (Holm $p$) & PCFARev & Hetero \\
 \midrule
 %ROWS%
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}

@@ -1,0 +1,20 @@
+\begin{table}[!ht]
+\centering
+\caption{Suite A by skill demand, load and window. Differences subtract the masked policy from SR-DCF. Each row averages four maps and three checkpoints within each of 20 test seeds. The 24-job conditions also change skill availability. $D_{\mathrm{free}}$ is distance travelled while unbound.}\label{tab:loads}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrrrrr@{}}
+\toprule
+Demand & Jobs & $W$ (s) & $\Delta C$ [95\% CI] & $\Delta N_0$ & $\Delta N_f$ & $\Delta$ TO & $\Delta D$ (m) & $\Delta D_{\mathrm{free}}$ (m) \\
+\midrule
+BT & 12 & 8 & $+4.16\;[3.69, 4.63]$ & $-4.16$ & $0.00$ & $+0.40$ & $+128.0$ & $+90.1$ \\
+BT & 12 & 16 & $+0.09\;[0.04, 0.15]$ & $-0.09$ & $0.00$ & $+0.33$ & $+36.8$ & $+44.2$ \\
+AT & 12 & 8 & $+5.82\;[5.49, 6.13]$ & $-5.81$ & $0.00$ & $+0.68$ & $+169.5$ & $+115.3$ \\
+AT & 12 & 16 & $+0.35\;[0.24, 0.48]$ & $-0.33$ & $-0.02$ & $+0.39$ & $+58.6$ & $+70.3$ \\
+\midrule
+BT & 24 & 8 & $+7.46\;[6.75, 8.16]$ & $-7.41$ & $-0.05$ & $+0.67$ & $+214.5$ & $+161.1$ \\
+BT & 24 & 16 & $+1.08\;[0.88, 1.29]$ & $-1.03$ & $-0.05$ & $+0.39$ & $+63.4$ & $+101.5$ \\
+AT & 24 & 8 & $+8.13\;[7.30, 8.98]$ & $-8.11$ & $-0.03$ & $+0.79$ & $+228.0$ & $+171.8$ \\
+AT & 24 & 16 & $+2.32\;[2.05, 2.57]$ & $-2.30$ & $-0.02$ & $+0.05$ & $+105.2$ & $+138.8$ \\
+\bottomrule
+\end{tabular*}
+\end{table}

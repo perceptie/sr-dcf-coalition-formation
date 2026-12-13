@@ -1,0 +1,84 @@
+\section{Access to service under the two windows}
+\label{sec:suppexp}
+
+\subsection{Kinematic benchmarks}
+
+Across checkpoints, SR-DCF completed 93.2--97.1\% of jobs in the warehouse and 93.2--96.0\% in the multi-room layout (Table~\ref{tab:s3_perseed}). Suite A averages mission completion fractions (95.1\%). Pooling jobs would double the weight of 24-job missions.
+
+\input{tables/s3}
+
+The reference margin in Suite A is 0.5\,s. The other ideal kinematic suites use $\min(1.5,\max(0.5,W/8))$ seconds with $W$ in seconds, subject to the overrides in the speed comparisons. The immediate auction omits the arrival test. The two screened auctions round travel up to whole seconds and compare with the full window. All three greedily cover remaining demand with ties resolved by direct distance and robot identifier. Under the masked policy an unawarded intention expires before motion.
+
+We matched each of 320 Suite A scenario hashes across policies, windows and checkpoints. We averaged checkpoints, computed the gain $G_W=C_{\rm SR\mbox{-}DCF}(W)-C_{\rm masked}(W)$, then resampled $G_8-G_{16}$. Each test seed retains 16 combinations overall and four layouts per workload comparison (Table~\ref{tab:loads}). All 20 overall seed means were positive.
+
+\input{tables/loads}
+
+We count travel while staging or idle as unbound. Subtracting it from fleet travel gives bound travel. The integral of the bound robot count uses quarter-second steps. At 8\,s SR-DCF incurred an additional 134.58\,m outside contracts and 50.44\,m under contract. At 16\,s it incurred an extra 88.71\,m outside but saved 22.72\,m under contract. These quantities aggregate different jobs and teams. The individual minima in Proposition~\ref{prop:smotion} hold for a fixed team on an isolated job.
+
+\subsection{Initial positions and later assignments under contact}
+
+The 6a bootstrap draws ten seeds with replacement, retaining both layouts and windows. The three checkpoints gave changes of 4.30, 3.90 and 3.95 jobs. For each of four jobs open at release per scene, we enumerate covers and compare the initial bottleneck with $W-0.5$\,s (Table~\ref{tab:access}). Requiring each member to supply a requested skill raises exclusions from 40 to 43 jobs at 8\,s and leaves one at 16\,s. Across three checkpoints SR-DCF serves all 129 short-window exclusions and the masked policy serves 64. This screen ignores bidding order and competition.
+
+\input{tables/access}
+
+Under masking, 111 of 120 initially feasible short-window instances received awards and 110 finished. We match jobs across policies and windows by layout, test seed, training seed and task identifier, regardless of team.
+
+\paragraph{Consistency with the preliminary physics runs}
+PCFARev matched preliminary completion and timeout counts in all 40 layout--seed--window pairs. Only one pair differed in travel and occupancy. Replaying every input with the first presence check at binding or one step later reproduced both sets of measurements. In rooms (seed 214, 8\,s), robots 2 and 4 bound inside job 9's disk at 68\,s. Checking immediately freed them at 70\,s for job 11. With a $1/60$\,s delay, robots 0 and 3 took job 11 and timed out. Travel rose from 134.252 to 140.529\,m and occupancy from 221.43 to 229.43 robot-seconds. The timing change suffices to explain the difference. The preliminary trajectory is unavailable. The 8\,s mean of 170.2\,m uses all twenty runs with checks at binding.
+
+\section{Communication and speed changes}
+
+\subsection{Reception and reservations}
+
+We tested~\eqref{eq:delivery} in 240,000 isolated peer exchanges. Crossing $k=2,3,4$ members, $r=0,\ldots,3$ additional decision copies and losses $p=0,0.1,\ldots,0.5$ gives 72 cells of 3,333 or 3,334 trials. For $n$ trials per cell the simultaneous Hoeffding tolerance for decision, full delivery and partial delivery is $\sqrt{\log(2\cdot72\cdot3/0.05)/(2n)}$. The largest absolute error for full delivery was 2.12 percentage points (Fig.~\ref{fig:delivery}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/supp/delivery.pdf}
+\caption{Independent peer exchanges for teams of two, three and four. Upper curves give full-delivery probabilities and open symbols give simulated frequencies. Retries here are extra transmissions of the decision. Lower points show observed minus calculated frequencies in percentage points, offset horizontally for visibility. The simultaneous tolerance is approximately $\pm3.69$ points.}
+\label{fig:delivery}
+\end{figure}
+
+In missions a competing packet can affect several receptions. We compare two site requests per proposal under the two orders, including the additional reply available on a duplicate (Table~\ref{tab:s4_wireless}). At 40\% independent loss the site-first rule produced 2,359 unused grants in 120 runs, including 2,301 with missing votes. The quorum-first rule produced 122, none due to missing votes. The idle duration fell by 213.34 site-seconds per mission $[204.68,222.32]$. The clock experiments recorded no overlap even without the guard. The clock argument in Theorem~3 gives the condition for extreme offsets regardless of how often such offsets occur in the sample.
+
+\input{tables/s4}
+
+\subsection{Speed feedback and score scale}
+
+In the C2 regimes the nominal motion step is halved with independent probabilities 0, 0.15 and 0.30 per robot and tick. NS-1 starts such draws with probability 0.40 at 50\,s. NS-2 halves the speed of two robots from 30\,s to the end. Strict-30 and NS-2-Strict repeat the 0.30 and persistent cases with one attempt. All seven use $W=8$\,s.
+
+The team score queue has capacity 32 and starts with $0,0.25,0.5,1$ seconds for additive scores and $0,0.05,0.1,0.2$ for relative scores. Update T uses $(\gamma,\alpha_{\min},\alpha_{\max})=(0.05,0.005,0.30)$. The 28 timeout fractions for T lie below their respective targets (Table~\ref{tab:s5_tier3}). Even counting every horizon cut as a timeout gives maxima of 4.42\% under the 5\% target and 4.86\% under the 10\% target. These are empirical comparisons for the tested fault processes.
+
+\input{tables/s5}
+
+A fixed margin in Tier 3 or in the static rigid-body sweep also sets $\delta_{\rm obs}$ in edge feature 3. Changing that margin can therefore change a policy input. The within-family feedback comparisons instead hold the additive gate fixed, with a 10\% target and the same learned weights on both sides. The primary and feedback comparisons use different multiplicity families. The fourteen within-family differences in the main text use the 35-test feedback family.
+
+\section{Precedence information and scale}
+
+\subsection{Downstream task features}
+
+The precedence tests use six three-job chains, six independent joins of two roots, four four-job chains, four five-job chains or four diamonds. In each experimental diamond the first job releases two branches and the last requires both branches. The generator constructs these four-vertex graphs explicitly. A job may have all its skills available and still remain closed because an ancestor is unfinished.
+
+\input{tables/s6}
+
+The comparison without the two topology features retains the actual opening and failure rules. Its mean completion count was higher in all ten comparisons (Table~\ref{tab:s6_tier4}). The clearest differences occurred on four-job chains. Omitting the features gained 0.87 jobs $[0.40,1.29]$ with retries and 0.92 $[0.38,1.43]$ with one attempt (Fig.~\ref{fig:workflow}). Thus handling a workflow and benefitting from its explicit graph descriptors are separate questions.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/supp/workflow_features.pdf}
+\caption{Effect of two precedence features. We subtract the separately trained ablation from SR-DCF. Open circles, squares and triangles identify training seeds 730101, 730202 and 730303. Filled points give means with paired 95\% intervals. We offset overlapping seed symbols vertically. Shading marks four-job chains.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Fleet size and time per decision}
+
+The retry series uses $(N,M)=(8,12),(16,24),(32,50),(64,100),(128,200)$. Corresponding map sides are 16, 32, 32, 48 and 64\,m and horizons are 120, 140, 140, 160 and 180\,s. The range is 16\,m. At the largest size SR-DCF, PCFARev and the intention heuristic completed 199.67, 200.00 and 199.85 jobs. The first two recorded 0.37 and 133.1 timeouts per mission. A separate scarce additive series uses $M=2N$ for $N=16,32,64$. With one attempt and 64 robots these policies completed 106.97, 37.55 and 97.60 jobs respectively.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/supp/scale.pdf}
+\caption{Scale and computation. (a,b) Mean completion fractions with 95\% intervals over ten test seeds, offset horizontally for visibility. The two series differ in load, skill supply and right to retry. (c) Median to 95th percentile in 200 paired timings per graph. Each pair times a single-robot actor forward pass on a precomputed graph and a fleet-level rolling solver call including enumeration. The timer can return an incumbent.}
+\label{fig:scale}
+\end{figure}
+
+For the timing study we alternated execution order on four fixed graphs (Fig.~\ref{fig:scale}c). With 64 robots and 96 jobs the median and 95th percentile were 33.15 and 37.78\,ms for a single forward pass and 303.96 and 306.02\,ms for the fleet solver. These timings measure different computational units. The mission series also changes map size and horizon along with fleet size.

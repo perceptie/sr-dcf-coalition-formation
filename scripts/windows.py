@@ -1,6 +1,8 @@
 """Exploratory paired change in staging gain when the assembly window doubles."""
 from hashlib import sha256
+from seed_blocks import blocks
 import numpy as np
+import pandas as pd
 from records import missions, OUTPUT
 
 arms = ["sr_dcf", "no_staging"]
@@ -17,17 +19,10 @@ gain["difference"] = gain.gain_8 - gain.gain_16
 clusters = gain.groupby(["layout", "seed"]).mean().sort_index()
 keys = tuple(clusters.index.tolist())
 assert len(keys) == 20
-# Matched resampling across both windows, within each of the two fixed layouts.
-n = 10000
-seed = int.from_bytes(sha256(str(("bootstrap-20261210", keys, True, n)).encode()).digest()[:8], "little")
-rng = np.random.default_rng(seed)
-weights = np.zeros((n, len(keys)))
-for layout in sorted(set(k[0] for k in keys)):
-    ids = [i for i, k in enumerate(keys) if k[0] == layout]
-    assert len(ids) == 10
-    weights[:, ids] = rng.multinomial(len(ids), [1/len(ids)] * len(ids), n)
-bootstrap = (weights @ clusters.to_numpy()) / len(keys)
-print("NumPy", np.__version__, "resamples", n, "seed", seed)
+# Draw the two layouts with the same test seed together.
+x,bootstrap=blocks(clusters)
+assert x.shape==(10,3) and bootstrap.shape==(10000,3)
+print("NumPy",np.__version__,"blocks",len(x),"resamples",len(bootstrap))
 print("Contrasts", clusters.mean().to_dict())
 print("Pointwise percentile intervals", np.quantile(bootstrap, [.025, .975], axis=0))
 print("Positive changes", int((clusters.difference > 0).sum()), "of", len(keys))
@@ -35,3 +30,18 @@ print("Change by training seed", gain.groupby("actor_seed").difference.mean().to
 out = OUTPUT / "analysis"
 out.mkdir(parents=True, exist_ok=True)
 clusters.to_csv(out / "windows.csv", float_format="%.10f")
+# Keep the original sensitivity analysis in the same file. Under that
+# design the two fixed layouts were resampled independently.
+n=len(bootstrap)
+seed=int.from_bytes(sha256(str(("bootstrap-20261210",keys,True,n)).encode()).digest()[:8],"little")
+rng=np.random.default_rng(seed)
+weights=np.zeros((n,len(keys)))
+for layout in sorted({k[0] for k in keys}):
+    ids=[i for i,k in enumerate(keys) if k[0]==layout]
+    assert len(ids)==10
+    weights[:,ids]=rng.multinomial(len(ids),[1/len(ids)]*len(ids),n)
+stratified=np.quantile(weights @ clusters.to_numpy()/len(keys),[.025,.975],axis=0)
+print("Earlier layout-stratified intervals",seed,stratified)
+ci=np.quantile(bootstrap,[.025,.975],axis=0)
+pd.DataFrame({"outcome": clusters.columns, "estimate": clusters.mean().to_numpy(),
+              "lo": ci[0], "hi": ci[1], "stratified_lo":stratified[0], "stratified_hi":stratified[1]}).to_csv(out / "window_intervals.csv",index=False,float_format="%.10f")

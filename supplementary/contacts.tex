@@ -1,0 +1,68 @@
+\section{Contact, settlement and joint disturbances}
+
+\subsection{Travel envelopes in the rigid-body simulator}
+
+The static sweep retains the two 6a windows, three selected checkpoints and twenty scenes at each of eight margins. For each contract we form the union of member-level violations. A measured first arrival above $\eta_i/(1-\delta/W)$ violates the bound, as does an elapsed wait already exceeding this limit for a member still missing when the record closes. We use a numerical tolerance of $10^{-10}$\,s in this comparison. The simulator's separate diagnostic with a one-step allowance can give smaller counts.
+
+\input{tables/s7}
+
+At 8\,s the violation fraction fell from 53.77\% at zero margin to 3.68\% at 3.5\,s (Table~\ref{tab:s7_sweep}). It rose locally between 1.5 and 2\,s. Changing the margin affects the assumed envelope, the feature seen by the actor and the set of admitted contracts. The comparison therefore follows the contracts formed under each margin.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/supp/clearance.pdf}
+\caption{Static margins and observed motion. (a,b) Envelope violations and timeouts use all contracts at each window. (c) Minimum surface clearance and slowdown for 11,342 contracts with complete first arrivals. Hexagon colour gives the count on a log scale. Negative slowdown denotes a last arrival earlier than the largest nominal estimate.}
+\label{fig:clearance}
+\end{figure}
+
+To measure slowdown, we required all first arrivals, a maximum nominal arrival estimate of at least 0.5\,s and a positive last-arrival time $T'$ measured from binding. We retained negative values of $1-\max_i\eta_i/T'$. For each member we measured its minimum surface clearance from another robot between binding and first arrival, then took the smallest over members. At binding we found each member's nearest doorway and counted other robots within 2\,m of it, then averaged over members. Across the 11,342 qualifying contracts, the Spearman correlation of slowdown with clearance was $-0.543$ $[-0.582,-0.503]$, compared with $0.052$ $[0.011,0.095]$ for the doorway count (Fig.~\ref{fig:clearance}). We resampled seeds across both layouts, all windows, margins and checkpoints. Clearance and slowdown develop during the same trip, so this association gives no advance knowledge of future contact.
+
+\subsection{Joint tests with kinematic motion}
+
+Each loss level in 7a has 30 layout--seed pairs and each topology in 7b has 40. The full system uses the nominal SR-DCF actor, relative admission and QF-CAS. The site-first and peer-only tests change the protocol. The two fixed margins retain the actor and QF-CAS but use nominal times for admission. Beacon predictions also affect the ranking of volunteers. The observation buffer stays at 0.5\,s. The intention heuristic uses the same gate and site ordering as the full system. The HeteroMRTA and PCFARev arms use a fixed 0.5\,s margin.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/supp/coupled_kinematics.pdf}
+\caption{Full system minus alternative in (a) completions and (b) timeout risk under joint disturbances. The first three columns use twenty flat jobs with retries in 7a. The final two use eighteen jobs with closure on first timeout and 20\% base loss in 7b. Hetero and PCFARev use a 0.5\,s margin. The 1.5\,s rule was omitted in 7b. Differences in risk are in percentage points.}
+\label{fig:jointkin}
+\end{figure}
+
+At 20\% base loss, the full system served 11.59 jobs on chains and 12.51 on joins, versus 7.26 and 8.33 for site-first acquisition. Figure~\ref{fig:jointkin} retains the direction of each contrast. Lower risk and higher completion favour opposite signs. Table~\ref{tab:s8_tier7} gives intervals for all 39 comparisons. Under peer voting alone in 7b, seven jobs had concurrent contracts. Six were served twice. For task 9 in rooms scene 8215 (checkpoint 730303), one contract completed at 61.25\,s and the other expired at 61.5\,s. We count each completed job once. Peer-only runs also recorded eight duplicate services in 7a and four in 7c. The permanent-failure condition of Theorem~2 excludes this case.
+
+\subsection{Feedback carried across missions}
+
+In the persistent experiments, layout, checkpoint, $W$, target and update stay fixed while scene seeds advance from 211 to 220. The queue and level pass to the next mission. Speed estimates restart. Each condition gives six streams across two layouts and three checkpoints. The cumulative fractions in Fig.~\ref{fig:streams} count every contract, including contracts in progress at the horizon. The pooled line divides cumulative timeouts by cumulative contracts across all six streams. Each trajectory can receive different weight at successive points.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/supp/stream_paths.pdf}
+\caption{Cumulative timeout fractions for the 48 persistent streams. The top and bottom rows target 5\% and 10\%, respectively. Circles, squares and triangles identify seeds 730101, 730202 and 730303. Heavy lines and endpoint labels pool all contracts including horizon cuts. Dotted lines mark targets. Columns cross window length with the two gains and upper limits in Table~\ref{tab:streams}.}
+\label{fig:streams}
+\end{figure}
+
+For~\eqref{eq:path} we instead count settlements and sum one pair of endpoints per stream. Table~\ref{tab:streams} reports the resulting contributions to the signed deviation in percentage points. At a 5\% target with T, lower-limit projections added 0.150 points at 8\,s and 0.559 at 16\,s. At a 10\% target, T clipped 103 updates at the upper limit at 8\,s and 46 at 16\,s, contributing $-1.372$ and $-0.597$ points respectively. An update landing exactly on a limit contributes zero.
+
+Resetting the level and queue at each mission under the same 16\,s window, 5\% target and tight update gave 30 timeouts among 745 contracts (744 settled), compared with 40 among 754 (752 settled) with carry-over. The two conditions induce different contracts.
+
+\input{tables/streams}
+\input{tables/s8}
+
+\clearpage
+\subsection{Recoveries and first-binding predictions in 7c}
+
+Holding the admission rule fixed, waiting for peer votes saved 116.12 site-seconds of idle grants per mission $[108.60,124.46]$ compared with requesting a site immediately. With the same admission rule and site protocol, the learned actor completed 0.38 more jobs than the intention heuristic $[-0.06,0.88]$. The peer-only protocol recorded eight conflicting claims.
+
+We matched task identifiers across the three admission rules within each of 40 scenes and three checkpoints. The first binding starts the first attempt. A recovery counts once, regardless of the number of earlier failures.
+
+We measure each member's occupation from receipt of the decision to contract closure or its local authority limit, whichever comes first. The sum includes service but excludes ballots, unused grants and travel before binding. Across checkpoints 730101, 730202 and 730303 the mean completion differences against 0.5\,s were $-0.725$, $+0.200$ and $-0.200$. Of 1,257 jobs completed under both rules, adaptive admission finished 473 earlier, 524 later and 260 at the same time. Even among the 247 changes from retry to first-contract success, 59 finished later.
+
+\input{tables/fates}
+
+Adaptive admission reduced the number of contracts by 2.83 per mission relative to the 0.5\,s rule (Table~\ref{tab:fates}). Of 1,375 contracts, 1,305 finished, 58 expired with a missing first arrival, four timed out after an interruption and eight reached the horizon. All six partial deliveries occurred among the 58. The timeout rate was $62/1367=4.54\%$ among settlements and $70/1375=5.09\%$ if every cut is counted as a failure. Sixty of the 62 timeouts were followed by another award of the same job.
+
+\input{tables/binding}
+
+Table~\ref{tab:binding} lists every contract for which the maximum unrounded prediction at first binding exceeded $W$. Only task 9 in rooms scene 228 timed out. The site granted the request at 81.8\,s and R2 bound at 82.2\,s with a team prediction of 10.32\,s. R7 bound at 82.4\,s. After the timeout at 90.2\,s, R2 and R7 bound again at 95.8 and 96.0\,s, respectively. They began service at 96.0\,s and finished at 98.0\,s.
+
+In aisles scene 216 (checkpoint 730101), task 9 bound at 71.0\,s. Both members arrived by 71.2\,s but lost joint presence and timed out at 79.0\,s. The zero maximum baseline gave a relative fallback of $8/0.5=16$, far above the largest observed residual of 0.4 (Proposition~5).

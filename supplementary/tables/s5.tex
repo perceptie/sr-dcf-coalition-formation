@@ -1,19 +1,20 @@
 \begin{table}[!ht]
 \centering
-\caption{Kinematic risk over all contracts for the tight update. Each column heading gives the score scale and target. The last two columns show completion differences and Holm-adjusted probabilities for the two training families.}
+\caption{Contract timeout rates under speed faults with update T. The first four columns after the regime give the score scale and target. The last two report completion differences for using speed correction in admission alone versus in both admission and the actor, with Holm-adjusted $p$ in parentheses. The latter comparisons hold the additive gate at a 10\% target.}
 \label{tab:s5_tier3}
-\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}l rrrr rr@{}}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-\textbf{Regime} & \textbf{Add 5\%} & \textbf{Add 10\%} & \textbf{Mult 5\%} & \textbf{Mult 10\%} & \textbf{\Srdcf{} Sep.\ $\Delta C$ ($p$)} & \textbf{FaultAware Sep.\ $\Delta C$ ($p$)} \\
+Regime & Add.\ 5\% & Add.\ 10\% & Rel.\ 5\% & Rel.\ 10\% & Standard $\Delta C$ ($p$) & Fault-aware $\Delta C$ ($p$) \\
 \midrule
-\texttt{C2-0} & 0.00\% & 0.28\% & 0.00\% & 0.00\% & +0.23 (1.000) & +0.29 (1.0000) \\
-\texttt{C2-15} & 1.56\% & 1.83\% & 0.46\% & 0.65\% & +0.89 (0.222) & +0.33 (1.0000) \\
-\texttt{C2-30} & 3.55\% & 3.78\% & 1.29\% & 1.38\% & +1.03 (0.061) & +1.44 (0.0008) \\
-\texttt{NS-1} & 2.61\% & 3.99\% & 1.24\% & 1.74\% & +0.47 (1.000) & +0.43 (1.0000) \\
-\texttt{NS-2} & 1.83\% & 1.89\% & 0.90\% & 0.96\% & +0.64 (1.000) & +0.13 (1.0000) \\
-\texttt{NS-2-Strict} & 1.80\% & 1.86\% & 0.91\% & 0.97\% & +0.44 (1.000) & +0.03 (1.0000) \\
-\texttt{Strict-30} & 3.94\% & 4.43\% & 1.30\% & 1.40\% & +1.29 (0.028) & +1.18 (0.0010) \\
+C2-0 & 0.00\% & 0.28\% & 0.00\% & 0.00\% & +0.23 (1.000) & +0.29 (1.0000) \\
+C2-15 & 1.56\% & 1.83\% & 0.46\% & 0.65\% & +0.89 (0.222) & +0.33 (1.0000) \\
+C2-30 & 3.55\% & 3.78\% & 1.29\% & 1.38\% & +1.03 (0.061) & +1.44 (0.0008) \\
+NS-1 & 2.61\% & 3.99\% & 1.24\% & 1.74\% & +0.47 (1.000) & +0.43 (1.0000) \\
+NS-2 & 1.83\% & 1.89\% & 0.90\% & 0.96\% & +0.64 (1.000) & +0.13 (1.0000) \\
+\addlinespace[3pt]
+NS-2-Strict & 1.80\% & 1.86\% & 0.91\% & 0.97\% & +0.44 (1.000) & +0.03 (1.0000) \\
+Strict-30 & 3.94\% & 4.43\% & 1.30\% & 1.40\% & +1.29 (0.028) & +1.18 (0.0010) \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}

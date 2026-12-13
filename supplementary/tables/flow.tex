@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\centering
+\caption{Matched jobs in 7c. First and Retry indicate completion on the first or a later contract. $N_f$ counts jobs unfinished after binding and $N_0$ jobs never awarded. Each job appears once per checkpoint.}\label{tab:flow}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{Fixed} & \multicolumn{4}{c}{Adaptive admission} &  \\
+\cmidrule(lr){2-5}
+0.5\,s & First & Retry & $N_f$ & $N_0$ & Total \\
+\midrule
+First & 956 & 29 & 7 & 53 & 1045 \\
+Retry & 247 & 25 & 2 & 15 & 289 \\
+$N_f$ & 12 & 1 & 0 & 6 & 19 \\
+$N_0$ & 34 & 1 & 1 & 51 & 87 \\
+\midrule
+Total & 1249 & 56 & 10 & 125 & 1440 \\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,6 +1,6 @@
 \begin{table*}[!t]
 \centering
-\caption{Coupled tests. Risk is a percentage. Unopened counts descendants still locked at the horizon, including those with unfinished parents. Figure 6c counts only those blocked by ancestor failure. Partial deliveries and conflicting task claims (splits) are totals over each arm.}\label{tab:combined}
+\caption{Joint disturbances. Risk is the percentage of contracts that time out. Unopened counts descendants still locked at the horizon, including those with unfinished parents. Partial deliveries and conflicting task claims (splits) are arm totals.}\label{tab:combined}
 \footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
 \toprule
@@ -18,5 +18,5 @@ Hetero + fixed & 2.66 & 23.80 & 2.39 & 5.68 & 4.23 & 245 / 774 & 31.65 & 4 & 0 \
 PCFARev + fixed & 5.83 & 22.84 & 4.63 & 4.90 & --- & --- & --- & --- & --- \\
 \bottomrule
 \end{tabular*}
-\par\smallskip\begin{minipage}{\linewidth}\footnotesize The 7c totals cover 120 executions per learned arm and 40 for the deterministic intention heuristic. Fixed gates use nominal travel and a constant margin. Hetero and PCFARev use the 0.5 s margin. The full system uses the relative score with a 10\% target.\end{minipage}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize The 7c totals cover 120 runs per learned arm and 40 for the intention heuristic. Fixed gates use nominal travel and a constant margin. The HeteroMRTA and PCFARev adaptations use 0.5\,s. The full system uses the relative score with a 10\% target.\end{minipage}
 \end{table*}

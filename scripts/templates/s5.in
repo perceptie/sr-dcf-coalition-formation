@@ -1,13 +1,13 @@
 \begin{table}[!ht]
 \centering
-\caption{Kinematic risk over all contracts for the tight update. Each column heading gives the score scale and target. The last two columns show completion differences and Holm-adjusted probabilities for the two training families.}
+\caption{Contract timeout rates under speed faults with update T. The first four columns after the regime give the score scale and target. The last two report completion differences for using speed correction in admission alone versus in both admission and the actor, with Holm-adjusted $p$ in parentheses. The latter comparisons hold the additive gate at a 10\% target.}
 \label{tab:s5_tier3}
-\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}l rrrr rr@{}}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-\textbf{Regime} & \textbf{Add 5\%} & \textbf{Add 10\%} & \textbf{Mult 5\%} & \textbf{Mult 10\%} & \textbf{\Srdcf{} Sep.\ $\Delta C$ ($p$)} & \textbf{FaultAware Sep.\ $\Delta C$ ($p$)} \\
+Regime & Add.\ 5\% & Add.\ 10\% & Rel.\ 5\% & Rel.\ 10\% & Standard $\Delta C$ ($p$) & Fault-aware $\Delta C$ ($p$) \\
 \midrule
 %ROWS%
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}

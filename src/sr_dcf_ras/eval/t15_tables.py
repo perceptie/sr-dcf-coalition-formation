@@ -273,7 +273,7 @@ def latency_table():
     return rows
 
 
-def main():
+def main(*, statistics_only=False):
     selfcheck()
     groups,counts,models,latencies=load_all()
     summaries,group_ci,seed_rows,diffs,seed_diffs=[],[],[],[],[]
@@ -313,6 +313,9 @@ def main():
     for name in ("wireless_controls.json","controlled_handshakes.csv.gz","latency.json","fenced_checks.json"):
         shutil.copyfile(OUT/name,PACK/name)
     latency=latency_table()
+    if statistics_only:
+        # Archived results have no new hardware or runtime measurements.
+        return counts
     source={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/"sr_dcf_ras").rglob("*")) if p.is_file() and p.suffix in (".py",".cpp") and "eval" not in p.parts}
     scripts={p.name:sha(p) for p in sorted((ROOT/"eval_t15_code").glob("t15_*.py"))}
     nlos=[r for r in summaries if r["tier"]==2 and r["subset"].startswith("NLOS ") and r["method"]=="sr_dcf/qf"]

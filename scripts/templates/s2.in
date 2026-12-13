@@ -1,14 +1,13 @@
 \begin{table}[!ht]
 \centering
-\caption{Validation history and export agreement. The first and last rates use updates 0 and 180. The selected update maximizes validation completion. The last column gives maximum absolute logit errors at selection and at the end.}
+\caption{Validation and export for the 27 actor runs. Initial and final rates use updates 0 and 180. Return is the final unshaped validation return. The selected update maximizes mean completion rate, with ties broken by return and then by earlier update. Time is training wall time. The two errors are maximum absolute discrepancies in logits between PyTorch and NumPy at selection and at the end.}
 \label{tab:s2_models}
-\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}l rrrrrrrr@{}}
+\footnotesize\setlength{\tabcolsep}{1.0pt}\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
 \toprule
-\textbf{Family} & \textbf{Seed} & \textbf{Initial} & \textbf{Final} & \textbf{Final Ret.} & \textbf{Best Upd.} & \textbf{Best Rate} & \textbf{Time (h)} & \textbf{Logit error (best / final)} \\
+Family & Seed & Initial & Final & Return & Selected & Rate & Hours & Error (selected / final) \\
 \midrule
 %ROWS%
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}

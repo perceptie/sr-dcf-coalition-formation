@@ -1,0 +1,18 @@
+# Versions used for the artifact analysis on macOS with CPython 3.11.16.
+# These pins apply to the analysis environment, not the historical GPU training run.
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+matplotlib==3.10.9
+Pillow==13.0.0
+sympy==1.14.0
+PuLP==3.3.2
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+mpmath==1.3.0
+packaging==26.4
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6

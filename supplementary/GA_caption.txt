@@ -1,1 +1,5 @@
-Two robots approach the same site before either commits. They bind at 11 s, arrive together at 17.68 s and meet the 19 s assembly deadline. The panels show saved positions at 7, 11 and 18 s in a 60 Hz simulated mission. Lines join samples one second apart. Robot 2 is a circle and robot 4 a square. OpenAI Codex (GPT-6) assisted with the PowerPoint drawing code. The positions and times come from the simulation log.
+Staging before commitment
+
+Robots R2 and R4 approach the same job at different times in a simulated aisle. Their intentions can change while they travel. At 11 s both robots bind to the job, starting an 8 s assembly window. They assemble at 17.68 s, before the 19 s limit. Dashed blue paths show staging and solid green paths show travel under contract. The final frame shows the team at 18 s.
+
+The scene uses the recorded positions for job 3 in the rigid-body replay of scene 211. The diagram uses editable PowerPoint objects drawn to scale from the simulation coordinates, with enlarged robot symbols. OpenAI Codex (GPT-6) assisted in writing the code that converts the simulation records into drawing geometry.

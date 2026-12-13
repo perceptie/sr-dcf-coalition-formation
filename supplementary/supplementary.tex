@@ -17,7 +17,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
 \pdfstringdefDisableCommands{\def\corref#1{}}
-\hypersetup{pdfauthor={Zixi Wang and Weimin Wu},pdftitle={Supplementary material for When should a robot team commit? Staging before binding in multi-robot coalition formation}}
+\hypersetup{pdfauthor={Zixi Wang and Weimin Wu},pdftitle={Supplementary material for Staging before commitment in multi-robot coalition formation with limited assembly time}}
 \setlength{\textfloatsep}{6pt}
 \setlength{\intextsep}{7pt}
 \setlength{\floatsep}{6pt}
@@ -49,19 +49,27 @@
 \newcommand{\Mmask}{\mathcal{M}}
 \newcommand{\vecb}[1]{\bm{#1}}
 
+\newcommand{\pos}[1]{[#1]_{+}}
+\newcommand{\desc}{\operatorname{Desc}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\TO}{\mathrm{TO}}
+\newcommand{\ind}{\mathbb{1}}
 \begin{document}
 
 \begin{frontmatter}
-\title{Supplementary material for When should a robot team commit? Staging before binding in multi-robot coalition formation}
+\title{Supplementary material for Staging before commitment in multi-robot coalition formation with limited assembly time}
 \author[zju]{Zixi Wang}
 \author[zju]{Weimin Wu\corref{cor1}}
 \cortext[cor1]{Corresponding author (wmwu@iipc.zju.edu.cn).}
 \address[zju]{State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, Zhejiang University, Hangzhou 310027, China}
 
 \begin{abstract}
-We give the six proofs, specify the observations and optimization procedure, and report per-checkpoint outcomes and paired comparisons. A contract-level audit follows the eight teams whose predicted assembly time exceeded the window when their coordinator bound.
+We give the proofs and the observation and training specifications for SR-DCF. The additional results follow jobs across changes in assembly time and admission rules, trace feedback across consecutive missions, and link radio decisions to the subsequent contracts. Tables report the individual training runs and paired estimates behind the aggregate comparisons.
 \end{abstract}
 \end{frontmatter}
 \input{proofs}
+\input{bounds}
 \input{appendix}
+\input{suppresults}
+\input{contacts}
 \end{document}

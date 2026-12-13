@@ -1,13 +1,13 @@
 \begin{table}[!ht]
 \centering
-\caption{Wireless conditions at 8\,m range. The matched series changes order at equal request budgets. For reference, independent 40\% loss without site arbitration yields 29 conflicting claims in 120 peer-only runs. MAC and wall rows show the 40\% base loss subset. DB and SB count double bookings and conflicting task claims. Idle grant time is in site-seconds per mission. Wall drops and conflicts are totals. Clock offsets are bounded in milliseconds.}
+\caption{Communication at 8\,m range with the same actor. The first block uses independent loss and a budget of two site requests. The remaining blocks use 40\% base loss with channel collisions, wall attenuation or clock offset. Idle time is the mean duration of unused grants summed over sites. Double bookings (DB), conflicting claims (Splits) and dropped frames due to walls are totals.}
 \label{tab:s4_wireless}
-\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}ll rrrrr@{}}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
-\textbf{Regime} & \textbf{Protocol} & $C$ & TO & Idle (site$\cdot$s) & DB / SB & Wall Drops \\
+Condition & Protocol & $C$ & TO & Idle (site-s) & DB / Splits & Wall drops \\
 \midrule
 %ROWS%
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}

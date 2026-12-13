@@ -1,0 +1,21 @@
+\begin{table}[!ht]
+\centering
+\caption{Initial route feasibility and subsequent service in 6a. Among all teams satisfying skill and size requirements, at least one must fit within $W-0.5$\,s to pass. Each of the 80 first-wave jobs contributes three checkpoint instances per policy and window. Retry counts jobs completed after a failed attempt.}\label{tab:access}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcrlrrrrr@{}}
+\toprule
+$W$ (s) & Pass at release & Jobs & Policy & Instances & Awarded & First & Retry & Completed \\
+\midrule
+8 & No & 40 & Masked & 120 & 60 & 60 & 0 & 60 \\
+8 & No & 40 & SR-DCF & 120 & 120 & 109 & 11 & 120 \\
+8 & Yes & 40 & Masked & 120 & 111 & 104 & 6 & 110 \\
+8 & Yes & 40 & SR-DCF & 120 & 120 & 109 & 11 & 120 \\
+\midrule
+16 & No & 1 & Masked & 3 & 3 & 2 & 1 & 3 \\
+16 & No & 1 & SR-DCF & 3 & 3 & 3 & 0 & 3 \\
+16 & Yes & 79 & Masked & 237 & 237 & 224 & 13 & 237 \\
+16 & Yes & 79 & SR-DCF & 237 & 237 & 229 & 8 & 237 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Across all waves the masked policy leaves 248 of 720 instances unawarded at 8\,s. Of these, 239 finish both under SR-DCF at 8\,s and under the masked policy at 16\,s, 3 only under the former, 6 only under the latter and 0 under neither. Under SR-DCF at 8\,s, 216 finish on the first contract.\end{minipage}
+\end{table}

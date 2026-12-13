@@ -4,9 +4,7 @@ pandas>=2.0
 matplotlib>=3.8
 Pillow>=10.0
 sympy==1.14.0
-PuLP>=2.8
-pytest>=7.4
-python-pptx>=1.0.2
+PuLP>=2.8,<4
 # Optional for MAPPO training, physics and the full unit test suite
 # torch>=2.2
 # pybullet==3.2.7

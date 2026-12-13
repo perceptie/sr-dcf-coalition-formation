@@ -1,0 +1,19 @@
+\begin{table}[!ht]
+\centering
+\caption{Accounting for the deviation from the target over six persistent streams per row. Legacy (L) and tight (T) use $(\gamma,\alpha_{\max})=(0.02,0.50)$ and $(0.05,0.30)$. Clips count projections at the two bounds. Endpoint and projection contributions are percentage points per settled contract. Horizon cuts enter all contracts but leave the update unchanged.}\label{tab:streams}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrrrrrr@{}}
+\toprule
+Target & $W$ (s) & Update & TO / all & Settled & Clips (low/high) & Endpoint & Projection & Settled risk \\
+\midrule
+5\% & 8 & legacy & 29 / 728 & 728 & 0 / 0 & $-1.016$ & $0.000$ & 3.984\% \\
+5\% & 8 & tight & 34 / 733 & 733 & 5 / 0 & $-0.512$ & $+0.150$ & 4.638\% \\
+5\% & 16 & legacy & 33 / 749 & 747 & 0 / 0 & $-0.582$ & $0.000$ & 4.418\% \\
+5\% & 16 & tight & 40 / 754 & 752 & 8 / 0 & $-0.239$ & $+0.559$ & 5.319\% \\
+10\% & 8 & legacy & 44 / 750 & 749 & 0 / 0 & $-4.126$ & $0.000$ & 5.874\% \\
+10\% & 8 & tight & 47 / 752 & 751 & 0 / 103 & $-2.370$ & $-1.372$ & 6.258\% \\
+10\% & 16 & legacy & 50 / 768 & 766 & 0 / 0 & $-3.473$ & $0.000$ & 6.527\% \\
+10\% & 16 & tight & 55 / 773 & 771 & 0 / 46 & $-2.270$ & $-0.597$ & 7.134\% \\
+\bottomrule
+\end{tabular*}
+\end{table}

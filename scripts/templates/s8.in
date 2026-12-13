@@ -1,13 +1,13 @@
 \begin{table}[!ht]
 \centering
-\caption{Full system minus comparator. The columns give task differences and timeout differences in percentage points, each with its interval and Holm-adjusted test. Risk intervals resample pooled rates within layout strata. Signed ranks use nonzero differences in scenario rates where both arms have contracts. The data file \texttt{paired\_statistics.csv} reports valid and nonzero counts. Rows retain the original adjustment families.}
+\caption{Full system minus each alternative under joint disturbances. PCFARev and Hetero use a 0.5\,s margin. Intervals resample seeds with both layouts together, recomputing pooled timeout risk for each draw. Signed ranks compare seed-level rates where both are defined. The two Holm families in each regime cover all listed alternatives, one family per metric.}
 \label{tab:s8_tier7}
-\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}ll rrrr@{}}
+\footnotesize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-\textbf{Tier (Regime)} & \textbf{Comparator} & \textbf{$\Delta C$ [95\% CI]} & \textbf{Holm $p$ ($C$)} & \textbf{$\Delta\text{Risk}$ [95\% CI] (pp)} & \textbf{Holm $p$ (Risk)} \\
+Test & Comparator & $\Delta C$ [95\% CI] & Holm $p$ & $\Delta$ risk [95\% CI] (pp) & Holm $p$ \\
 \midrule
 %ROWS%
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}

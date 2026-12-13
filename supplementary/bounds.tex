@@ -1,0 +1,99 @@
+\subsection{The last observation before expiry}
+
+\begin{proposition}[Sharp allowance for slow travel]
+At a common snapshot each member satisfies $\eta_i\le W-\delta$ with $0\le\delta\le W$. Its remaining travel takes at most $\eta_i/(1-\epsilon)$, $0\le\epsilon<1$, and at most $\ell\ge0$ seconds of additional delay count against the window. These bounds hold at activation. Early arrivals stay. Let $B$ be the infimum over monitor phases of the last observation time at or before expiry, measured from binding. If $B\ge\ell$, the smallest margin guaranteeing observation of joint assembly throughout this class is
+\begin{equation}
+ \delta^*=W-(1-\epsilon)(B-\ell).
+ \label{eq:bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The latest possible joint readiness is $\ell+(W-\delta)/(1-\epsilon)$. If this is at most $B$, every permitted phase has a usable observation after or at readiness. Otherwise take a member with $\eta_i=W-\delta$, the whole delay and the slowest permitted travel. By the definition of the infimum some phase has its last usable observation strictly before this arrival. The other members may already be at the site. This proves necessity and sufficiency over the stated class.
+
+Continuous observation has $B=W$. A monitor of period $h$ with a check at binding has $B=h\lfloor W/h\rfloor$. With unknown phase and $h\le W$, the last observation can approach $W-h$ from above. In order, the margins are
+\[
+ \epsilon W+(1-\epsilon)\ell,\quad
+ W-(1-\epsilon)\{h\lfloor W/h\rfloor-\ell\},\quad
+ \epsilon W+(1-\epsilon)(h+\ell).
+\]
+Each expression requires $B\ge\ell$. A phase with no usable observation or delay beyond the last check cannot be covered by a travel allowance alone.
+\end{proof}
+
+The guarantee concerns observation by the nominal deadline. In 7a--7c a member already inside the disk at binding records that instant as its first arrival. Service starts at the first joint check with all members bound and present. In 7a and 7b the radio slots last 0.2\,s and the executor checks joint presence on a global 0.25\,s grid. At the first check at or beyond $t_b+W$ it credits joint presence before testing for timeout. Of the successful contracts across all arms, 45 in 7a and eight in 7b first recorded the last member at this check strictly after the nominal cutoff, by at most 0.20\,s. Two were in the full system in 7a. For instance, task 8 in warehouse scene 7212 (checkpoint 730101, zero base loss) bound at 30.8\,s, registered assembly at 39\,s and finished at 41\,s. There were no such late observations in 7c. At coincident times in 7a--7c the executor processes radio messages before the quarter-second check. In 7c a 60\,Hz physics check also runs before the radio messages, so settlements at that step already inform a new binding. The logs locate observations, leaving the continuous crossing times unknown.
+
+Also, a travel estimate taken before the radio exchange must remain valid or be checked again to use~\eqref{eq:bound}. Charging only the part of the exchange after first binding avoids counting the vote twice.
+
+For comparison, suppose the approach starts at an aligned tick $t$ with nominal longest trip $T$, the same slowdown guarantee throughout and at most $\ell$ additional delay. Assume all members are bound and present by $t+T/(1-\epsilon)+\ell$ and remain so through service. A sufficient completion deadline with observation period $h$ is
+\[
+ t+h\left\lceil\frac{T/(1-\epsilon)+\ell}{h}\right\rceil
+   +h\left\lceil\frac{p_u}{h}\right\rceil.
+\]
+One rounding locates the assembly check and the next confirms service. With continuous timing, simultaneous binding and immediate release after service, a successful contract with assembly duration $A'$ occupies $|S|(A'+p_u)$ robot-seconds. Under staggered delivery each member contributes its own binding duration. This measure excludes the preceding ballot and any idle site grant.
+
+\subsection{Incomplete arrivals and feedback across contracts}
+
+\begin{proposition}[Team score and update identity]
+Let $b_i\ge0$ be the baseline for member $i$, $b_{\max}=\max_i b_i$, $Q\ge0$, and use $D(b)=1$ or $D(b)=\max(c,b)$ with $c=0.5\,\mathrm{s}$. At a common snapshot, testing $b_i+QD(b_i)\le W$ for every member is equivalent to testing $b_{\max}$. For the baselines frozen at binding, if at least one first arrival is missing at the full cutoff $W$, the timeout score is a lower bound on the maximum complete residual for arrival times consistent with that record.
+
+At settlement $j$ let $E_j$ indicate a timeout. With fixed target $\alpha_*$, gain $\gamma>0$ and limits $l,u$, put
+\[
+ z_j=\alpha_j+\gamma(\alpha_*-E_j),\qquad
+ L_j=\pos{l-z_j},\qquad U_j=\pos{z_j-u}.
+\]
+After $m\ge1$ settlements the clipped update obeys
+\begin{equation}
+ \frac{1}{m}\sum_{j=1}^m E_j-\alpha_* =
+ \frac{\alpha_1-\alpha_{m+1}}{\gamma m}
+ +\frac{\sum_{j=1}^m(L_j-U_j)}{\gamma m}.
+ \label{eq:path}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The function $b+QD(b)$ increases with $b$. On the relative scale the equivalent threshold is $b_{\max}\le\min\{W/(1+Q),W-cQ\}$. This equivalence applies to candidates sharing a quantile and observation time.
+
+At fixed baseline the residual increases with arrival time. At time $W$, the function $g(b)=(W-b)/D(b)$ decreases in $b$. On the upper branch of the relative rule it is $W/b-1$ and the two branches agree at $c$. A missing member with eventual first-arrival time $\tau_i\ge W$, possibly infinite, must therefore satisfy
+\[
+ \frac{\tau_i-b_i}{D(b_i)}\ge g(b_i)\ge g(b_{\max}).
+\]
+The maximum of the observed residuals and the fallback $g(b_{\max})$ remains a lower bound. An early release or a loss of joint presence after all first arrivals need not supply such a witness. For example, if every first arrival equals its baseline below $W$, the complete maximum is zero while the fallback is positive.
+
+Finally $\alpha_{j+1}=z_j+L_j-U_j$. Rearranging this equality and summing over $j$ cancels the internal levels and gives~\eqref{eq:path}.
+\end{proof}
+
+Provided $\alpha_1\in[l,u]$, the first term in~\eqref{eq:path} is bounded in absolute value by $(u-l)/(\gamma m)$. At $l=0.005$ the ratio of these bounds for $(\gamma,u)=(0.02,0.50)$ and $(0.05,0.30)$ is $495/118$. Repeated projection can offset this reduction. A stream of timeouts can remain at the lower bound, adding a positive correction on every step. To pool streams with common gain and target, add one initial-minus-final level per initialization and all signed corrections before dividing by $\gamma$ times the total number of settlements. A horizon cut supplies no update.
+
+\paragraph{Motion required to confirm a slowdown}
+Let every eligible observation give the same speed ratio $\rho<\theta<\hat\rho_0$. With smoothing weight $0<\lambda<1$ the $j$th estimate satisfies $\hat\rho_j-\rho=(\hat\rho_0-\rho)(1-\lambda)^j$. The first index strictly below $\theta$ is the first integer strictly greater than the logarithmic ratio below. Confirmation after $r$ consecutive low estimates occurs at sample
+\[
+ r+\left\lfloor\frac{\log\{(\theta-\rho)/(\hat\rho_0-\rho)\}}{\log(1-\lambda)}\right\rfloor.
+\]
+For $\hat\rho_0=1$, $\rho=0.5$, $\theta=0.70$, $\lambda=0.35$ and $r=3$, the threshold is crossed at sample three and the fault confirmed at five. Skipped intervals lengthen the elapsed time without advancing this count.
+
+\subsection{Cost of one decision and one proposal}
+
+\begin{proposition}[Inference and communication]
+For a dense local graph of $n$ robots and $m$ tasks with features supplied, an actor of width $d$ at fixed depth and head count takes $\Theta((n^2+m^2+nm)d+(n+m)d^2)$ operations. At $d=64$ the SR-DCF actor stores 110,222 parameters. With at most one delivery per recipient per frame, the quorum-first schedule for $k$ members uses at most $k+13$ transmitted frames for a proposal, including a shared beacon.
+\end{proposition}
+
+\begin{proof}
+Within-type attention covers $n^2+m^2$ pairs and cross-attention covers $2nm$ directed pairs. At fixed edge input and hidden widths each pair costs order $d$. Node projections and feed-forward layers cost order $d^2$ per node. This excludes routing and team selection. An exhaustive cover search on $n$ candidates can consider $\sum_{j=q_u}^{\min(n,K_u)}\binom nj$ subsets.
+
+A biased linear map has $P(a,b)=(a+1)b$ parameters. Each block uses four projections, two affine normalizations and a feed-forward pair. There are two within-type blocks, reused across passes, and two cross-type blocks, each shared across directions. The two node projections, four blocks, edge map and pointer give
+\begin{align*}
+ B_{\rm block}&=4P(64,64)+256+P(64,32)+P(32,64),\\
+ P_{\rm actor}&=P(15,64)+P(26,64)+4B_{\rm block}+P(14,24)+P(24,68)\\
+ &\quad +P(192,64)+P(64,64)+P(68,64)+2P(64,1)=110{,}222.
+\end{align*}
+The critic is absent at execution.
+
+Given sender and tick headers, an intention adds target, estimate and phase to the $K_s$ skill entries. Count one broadcast as one frame. A proposal, $k-1$ acknowledgements, two acquisition requests, three replies and one echo, three peer decisions and a beacon copy, and three site marks total
+\[
+ 1+(k-1)+2+4+4+3=k+13.
+\]
+Excluding the shared beacon leaves $k+12$ additional frames. Further deliveries of the same request could trigger further echoes. The register uses three 32-bit fields, a one-byte flag and three padding bytes. Frame counts exclude lower-layer retransmissions, the simulated sensing and within-round information model, and dissemination of shared feedback. The roster length affects the byte count.
+\end{proof}
+
+\paragraph{Scope of the computational checks}
+The replication package contains 160,565 symbolic and finite checks of the static screen, workflow, protocol, observation, feedback and cost calculations, with 20,008, 116,397, 220, 2,360, 19,228 and 2,352 predicates respectively. Two separate searches address Proposition~\ref{prop:smotion}. The first searches 6,939 integer instances with one to three members and trips of zero to five ticks. The second allows each member to move or wait at every tick. It compares 24,948 reservation-limited instances and 80,388 instances with an additional exact test, using trips of zero to four ticks. Both vary $W$ and $K$ from one to three and include equality at expiry. For feasible times in the second search we additionally checked the inverse rule for every integer budget from zero to the sum of the trips (462,840 comparisons). All comparisons agreed. The continuous-time statements follow from the proofs.
